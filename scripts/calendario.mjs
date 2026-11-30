@@ -1,0 +1,73 @@
+// Calendário de publicação: leitura, validação e seleção do post do dia.
+import fs from 'node:fs';
+
+export const STATUS_VALIDOS = ['pulado', 'planejado', 'rascunho', 'aprovado', 'publicado', 'falhou'];
+export const FORMATOS_VALIDOS = ['imagem', 'carrossel'];
+export const TOLERANCIA_PADRAO_MIN = 60;
+
+export function lerCalendario(caminho) {
+  let bruto;
+  try {
+    bruto = fs.readFileSync(caminho, 'utf8');
+  } catch (erro) {
+    throw new Error(`calendário não encontrado em ${caminho}: ${erro.message}`);
+  }
+  try {
+    const bruto = JSON.parse(fs.readFileSync(caminho, 'utf8'));
+    // O arquivo usa snake_case (horario_padrao); o resto do código usa camelCase.
+    return { ...bruto, horarioPadrao: bruto.horarioPadrao ?? bruto.horario_padrao };
+  } catch (erro) {
+    throw new Error(`calendário inválido em ${caminho}: ${erro.message}`);
+  }
+}
+
+export function validarCalendario(cal) {
+  const erros = [];
+  if (!cal || !Array.isArray(cal.posts)) return ['calendário sem lista de posts'];
+
+  const vistas = new Set();
+  for (const p of cal.posts) {
+    const id = p.data ?? '(sem data)';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.data ?? '')) erros.push(`${id}: data inválida`);
+    if (vistas.has(p.data)) erros.push(`${id}: data duplicada`);
+    vistas.add(p.data);
+
+    if (!STATUS_VALIDOS.includes(p.status)) erros.push(`${id}: status inválido (${p.status})`);
+
+    if (p.status !== 'pulado') {
+      if (!FORMATOS_VALIDOS.includes(p.formato)) erros.push(`${id}: formato inválido (${p.formato})`);
+      if (!p.pasta) erros.push(`${id}: pasta ausente`);
+      if (!p.slug) erros.push(`${id}: slug ausente`);
+    }
+  }
+  if (!cal.horarioPadrao) erros.push('calendário sem horario_padrao');
+  return erros;
+}
+
+// Instante agendado, no fuso de São Paulo (sem horário de verão desde 2019).
+function instanteAgendado(data, horario) {
+  return new Date(`${data}T${horario}:00-03:00`);
+}
+
+export function selecionarPost(cal, { data, agora, toleranciaMin = TOLERANCIA_PADRAO_MIN }) {
+  const post = (cal.posts ?? []).find((p) => p.data === data) ?? null;
+
+  if (!post) return { acao: 'ignorar', motivo: `sem linha no calendário para ${data}`, post: null };
+
+  if (post.status === 'pulado') {
+    return { acao: 'pular', motivo: `pulado: ${post.motivo ?? 'sem motivo registrado'}`, post };
+  }
+
+  const agendado = instanteAgendado(post.data, cal.horarioPadrao ?? '08:00');
+  const atrasoMin = Math.round((agora.getTime() - agendado.getTime()) / 60000);
+
+  if (atrasoMin > toleranciaMin) {
+    return { acao: 'ignorar', motivo: `atraso de ${atrasoMin} min (limite ${toleranciaMin})`, post };
+  }
+
+  if (post.status !== 'aprovado') {
+    return { acao: 'ignorar', motivo: `status ${post.status}`, post };
+  }
+
+  return { acao: 'publicar', motivo: 'aprovado e no horário', post };
+}

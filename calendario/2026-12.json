@@ -1,0 +1,319 @@
+{
+  "mes": "2026-12",
+  "fuso": "America/Sao_Paulo",
+  "horario_padrao": "08:00",
+  "legenda": "Calendario de publicacao. status: pulado | planejado | rascunho | aprovado | publicado | falhou. O agendador publica apenas status=aprovado na data e horario indicados, e muda para publicado.",
+  "posts": [
+    {
+      "data": "2026-12-01",
+      "tipo": "declaracao",
+      "tema": "dark",
+      "tema_titulo": "Dezembro decide o ano",
+      "slug": "dezembro-decide",
+      "pasta": "2026-12-01-dezembro-decide",
+      "formato": "imagem",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-02",
+      "tipo": "lista",
+      "tema": "light",
+      "tema_titulo": "O que o cliente checa antes de sair de casa",
+      "slug": "cliente-checa",
+      "pasta": "2026-12-02-cliente-checa",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-03",
+      "tipo": "passos",
+      "tema": "dark",
+      "tema_titulo": "Fachada, horario e numero: a foto que fecha venda",
+      "slug": "fachada-horario",
+      "pasta": "2026-12-03-fachada-horario",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-04",
+      "tipo": "antes-depois",
+      "tema": "light",
+      "tema_titulo": "Direct lotado x pedido no site",
+      "slug": "direct-x-site",
+      "pasta": "2026-12-04-direct-x-site",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-05",
+      "tipo": "citacao",
+      "tema": "light",
+      "tema_titulo": "Quem aparece no mapa, vende primeiro",
+      "slug": "mapa-vende-primeiro",
+      "pasta": "2026-12-05-mapa-vende-primeiro",
+      "formato": "imagem",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-06",
+      "tipo": "lista",
+      "tema": "light",
+      "tema_titulo": "Revisao de domingo: 5 pontos do perfil",
+      "slug": "revisao-domingo",
+      "pasta": "2026-12-06-revisao-domingo",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-07",
+      "tipo": "cards",
+      "tema": "light",
+      "tema_titulo": "Os tres pacotes",
+      "slug": "tres-pacotes",
+      "pasta": "2026-12-07-tres-pacotes",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-08",
+      "tipo": "declaracao",
+      "tema": "dark",
+      "tema_titulo": "13o: onde investir no negocio",
+      "slug": "decimo-terceiro",
+      "pasta": "2026-12-08-decimo-terceiro",
+      "formato": "imagem",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-09",
+      "tipo": "antes-depois",
+      "tema": "light",
+      "tema_titulo": "Site e despesa ou vendedor?",
+      "slug": "site-ou-despesa",
+      "pasta": "2026-12-09-site-ou-despesa",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-10",
+      "tipo": "passos",
+      "tema": "dark",
+      "tema_titulo": "O que vem no orcamento",
+      "slug": "orcamento",
+      "pasta": "2026-12-10-orcamento",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-11",
+      "tipo": "lista",
+      "tema": "light",
+      "tema_titulo": "O que encarece um site (e o que nao)",
+      "slug": "o-que-encarece",
+      "pasta": "2026-12-11-o-que-encarece",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-12",
+      "tipo": "citacao",
+      "tema": "light",
+      "tema_titulo": "Barato que nao vende sai caro duas vezes",
+      "slug": "barato-sai-caro",
+      "pasta": "2026-12-12-barato-sai-caro",
+      "formato": "imagem",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-13",
+      "tipo": "lista",
+      "tema": "light",
+      "tema_titulo": "Perguntas antes de contratar",
+      "slug": "perguntas-contratar",
+      "pasta": "2026-12-13-perguntas-contratar",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-14",
+      "tipo": "antes-depois",
+      "tema": "light",
+      "tema_titulo": "Antes e depois: um cliente real",
+      "slug": "antes-depois-cliente",
+      "pasta": "2026-12-14-antes-depois-cliente",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-15",
+      "tipo": "passos",
+      "tema": "dark",
+      "tema_titulo": "Como um site sai do papel",
+      "slug": "site-do-papel",
+      "pasta": "2026-12-15-site-do-papel",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-16",
+      "tipo": "numero",
+      "tema": "dark",
+      "tema_titulo": "Prazo, paginas e ajustes: os numeros",
+      "slug": "numeros-prazo",
+      "pasta": "2026-12-16-numeros-prazo",
+      "formato": "imagem",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-17",
+      "tipo": "citacao",
+      "tema": "light",
+      "tema_titulo": "O que o cliente disse depois",
+      "slug": "depoimento",
+      "pasta": "2026-12-17-depoimento",
+      "formato": "imagem",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-18",
+      "tipo": "declaracao",
+      "tema": "dark",
+      "tema_titulo": "O que 2026 ensinou atendendo negocio pequeno",
+      "slug": "ano-2026",
+      "pasta": "2026-12-18-ano-2026",
+      "formato": "imagem",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-19",
+      "tipo": "citacao",
+      "tema": "light",
+      "tema_titulo": "Site nao e cartao de visita",
+      "slug": "site-nao-e-cartao",
+      "pasta": "2026-12-19-site-nao-e-cartao",
+      "formato": "imagem",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-20",
+      "tipo": "lista",
+      "tema": "light",
+      "tema_titulo": "Checklist do fim de semana antes do Natal",
+      "slug": "checklist-natal",
+      "pasta": "2026-12-20-checklist-natal",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "passos",
+      "tema": "dark",
+      "tema_titulo": "Ultima semana: o que acertar no Google",
+      "slug": "google-ultima-semana",
+      "pasta": "2026-12-21-google-ultima-semana",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-22",
+      "tipo": "lista",
+      "tema": "light",
+      "tema_titulo": "Horario de Natal e Ano Novo no perfil",
+      "slug": "horario-festas",
+      "pasta": "2026-12-22-horario-festas",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "antes-depois",
+      "tema": "light",
+      "tema_titulo": "Ferias do dono, site trabalhando",
+      "slug": "ferias-do-dono",
+      "pasta": "2026-12-23-ferias-do-dono",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-24",
+      "tipo": "nenhum",
+      "tema": null,
+      "tema_titulo": "Vespera de Natal",
+      "slug": null,
+      "pasta": null,
+      "formato": null,
+      "status": "pulado",
+      "motivo": "Vespera de Natal: feed parado, esforco sem retorno."
+    },
+    {
+      "data": "2026-12-25",
+      "tipo": "declaracao",
+      "tema": "dark",
+      "tema_titulo": "Feliz Natal",
+      "slug": "feliz-natal",
+      "pasta": "2026-12-25-feliz-natal",
+      "formato": "imagem",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-26",
+      "tipo": "citacao",
+      "tema": "light",
+      "tema_titulo": "Quem some em dezembro perde janeiro",
+      "slug": "quem-some",
+      "pasta": "2026-12-26-quem-some",
+      "formato": "imagem",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-27",
+      "tipo": "lista",
+      "tema": "light",
+      "tema_titulo": "Balanco: o que funcionou em 2026",
+      "slug": "balanco-2026",
+      "pasta": "2026-12-27-balanco-2026",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-28",
+      "tipo": "fecho",
+      "tema": "amarelo",
+      "tema_titulo": "Site novo para o ano novo",
+      "slug": "site-ano-novo",
+      "pasta": "2026-12-28-site-ano-novo",
+      "formato": "imagem",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-29",
+      "tipo": "passos",
+      "tema": "dark",
+      "tema_titulo": "Planejar janeiro em uma hora",
+      "slug": "planejar-janeiro",
+      "pasta": "2026-12-29-planejar-janeiro",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-30",
+      "tipo": "cards",
+      "tema": "light",
+      "tema_titulo": "Tres metas de presenca digital para 2027",
+      "slug": "metas-2027",
+      "pasta": "2026-12-30-metas-2027",
+      "formato": "carrossel",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-31",
+      "tipo": "fecho",
+      "tema": "amarelo",
+      "tema_titulo": "Retrospectiva e convite",
+      "slug": "retrospectiva",
+      "pasta": "2026-12-31-retrospectiva",
+      "formato": "imagem",
+      "status": "planejado"
+    }
+  ]
+}

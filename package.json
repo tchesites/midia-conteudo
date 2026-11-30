@@ -1,0 +1,12 @@
+﻿{
+  "name": "midia-conteudo",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Publica o post do dia no feed do @tchesites a partir do calendario aprovado.",
+  "scripts": {
+    "test": "node --test",
+    "preparar": "node scripts/preparar.mjs",
+    "publicar": "node scripts/publicar.mjs"
+  }
+}

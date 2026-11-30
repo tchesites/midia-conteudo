@@ -1,0 +1,80 @@
+// Contrato do calendário: leitura, validação e seleção do post do dia.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { lerCalendario, validarCalendario, selecionarPost } from '../scripts/calendario.mjs';
+
+const cal = lerCalendario('calendario/2026-12.json');
+
+test('lê 31 linhas e nenhuma data duplicada', () => {
+  assert.equal(cal.posts.length, 31);
+  assert.equal(new Set(cal.posts.map((p) => p.data)).size, 31);
+  assert.equal(cal.horarioPadrao, '08:00');
+  assert.equal(cal.fuso, 'America/Sao_Paulo');
+});
+
+test('calendario valido nao devolve erro', () => {
+  assert.deepEqual(validarCalendario(cal), []);
+});
+
+test('valida formato, status e pasta ausente', () => {
+  const quebrado = {
+    ...cal,
+    posts: [{ data: '2026-12-01', formato: 'video', status: 'sei-la', pasta: null }],
+  };
+  const erros = validarCalendario(quebrado).join(' | ');
+  assert.match(erros, /formato inválido/);
+  assert.match(erros, /status inválido/);
+  assert.match(erros, /pasta ausente/);
+});
+
+test('dia pulado nao publica', () => {
+  const r = selecionarPost(cal, {
+    data: '2026-12-24',
+    agora: new Date('2026-12-24T11:00:00Z'),
+  });
+  assert.equal(r.acao, 'pular');
+  assert.match(r.motivo, /pulado/);
+});
+
+test('dia sem post aprovado nao publica', () => {
+  const r = selecionarPost(cal, {
+    data: '2026-12-01',
+    agora: new Date('2026-12-01T11:00:00Z'),
+  });
+  assert.equal(r.acao, 'ignorar');
+  assert.match(r.motivo, /planejado/);
+});
+
+test('aprovado publica no horario e 30 min atrasado, desiste apos 60', () => {
+  const aprovado = structuredClone(cal);
+  aprovado.posts[0].status = 'aprovado';
+
+  const noHorario = selecionarPost(aprovado, {
+    data: '2026-12-01',
+    agora: new Date('2026-12-01T11:00:00Z'),
+  });
+  assert.equal(noHorario.acao, 'publicar');
+
+  const atrasado30 = selecionarPost(aprovado, {
+    data: '2026-12-01',
+    agora: new Date('2026-12-01T11:30:00Z'),
+  });
+  assert.equal(atrasado30.acao, 'publicar');
+
+  const atrasado61 = selecionarPost(aprovado, {
+    data: '2026-12-01',
+    agora: new Date('2026-12-01T12:01:00Z'),
+  });
+  assert.equal(atrasado61.acao, 'ignorar');
+  assert.match(atrasado61.motivo, /atraso/);
+});
+
+test('data sem linha no calendario e ignorada', () => {
+  const r = selecionarPost(cal, {
+    data: '2027-01-01',
+    agora: new Date('2027-01-01T11:00:00Z'),
+  });
+  assert.equal(r.acao, 'ignorar');
+  assert.match(r.motivo, /sem linha/);
+  assert.equal(r.post, null);
+});
