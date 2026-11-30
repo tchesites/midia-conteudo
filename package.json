@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "midia-conteudo",
   "private": true,
   "type": "module",
@@ -8,5 +8,8 @@
     "test": "node --test",
     "preparar": "node scripts/preparar.mjs",
     "publicar": "node scripts/publicar.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }
