@@ -1,0 +1,73 @@
+name: publicar
+
+on:
+  schedule:
+    # 11:00 UTC = 08:00 em São Paulo (o Brasil não tem horário de verão).
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+    inputs:
+      data:
+        description: 'Dia a publicar (YYYY-MM-DD). Vazio = hoje.'
+        required: false
+      dry_run:
+        description: 'Ensaio: mostra o que faria, sem publicar'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+
+      - name: publicar o post do dia
+        run: |
+          node scripts/publicar.mjs \
+            ${DATA:+--data "$DATA"} \
+            ${DRY_RUN}
+        env:
+          DATA: ${{ inputs.data }}
+          DRY_RUN: ${{ inputs.dry_run == true && '--dry-run' || '' }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+
+      - name: registrar estado
+        if: always()
+        run: |
+          if ! git diff --quiet estado/; then
+            git config user.name "midia-bot"
+            git config user.email "bot@tchesites.com.br"
+            git add estado/
+            git commit -m "chore: estado $(date -u +%F)"
+            git push
+          fi
+
+      - name: abrir issue quando falhar
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f falha.txt ]; then
+            gh issue create \
+              --title "Falha ao publicar em $(date -u +%F)" \
+              --body-file falha.txt
+          else
+            echo "sem falha.txt: falha antes da publicação"
+          fi
