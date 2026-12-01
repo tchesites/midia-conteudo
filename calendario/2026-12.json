@@ -12,7 +12,8 @@
       "slug": "dezembro-decide",
       "pasta": "2026-12-01-dezembro-decide",
       "formato": "imagem",
-      "status": "planejado"
+      "status": "publicado",
+      "observacao": "publicado manualmente em 01/12/2026 (API ainda sem token)"
     },
     {
       "data": "2026-12-02",

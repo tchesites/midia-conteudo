@@ -1,3 +1,11 @@
 {
-  "publicados": {}
+  "publicados": {
+    "2026-12-01": {
+      "mediaId": null,
+      "permalink": null,
+      "publicadoEm": "2026-12-01T17:43:32.541Z",
+      "tentativas": 1,
+      "manual": true
+    }
+  }
 }
