@@ -1,0 +1,23 @@
+{
+  "data": "2026-12-03",
+  "formato": "carrossel",
+  "legenda": "Bah, tem uma coisa que quase nenhum dono de negócio acredita: a foto da fachada vende mais que a descrição do serviço.\n\nPorque o cliente não lê. Ele olha. E o que ele olha primeiro é se aquele lugar existe de verdade. Foto de banco de imagem não prova isso — prova que alguém sabe usar o Canva.\n\nA tua fachada real, com a placa torta e a sombra da árvore, prova. É o tipo de imagem que faz o cliente pensar \"esse lugar eu conheço, eu já passei na frente\".\n\nTrês coisas pra foto funcionar, e nenhuma precisa de fotógrafo:\n\n1. De dia, entre 9h e 15h, com o sol atrás de ti. Fachada na sombra sai apagada e parece fechada.\n2. Placa e número legíveis. Quem está chegando procura o número, não o nome.\n3. Do ângulo de quem chega: de longe, na altura dos olhos, com a rua aparecendo. É o que a pessoa vê ao virar a esquina.\n\nE o horário, junto. Foto nova com horário de janeiro é pior que foto velha com horário certo — porque a pessoa vai lá confiando.\n\nTira hoje, com o celular. Depois troca no Google e no perfil.\n\n#TcheSites #PresencaLocal #GoogleMeuNegocio #PequenosNegocios #RS",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Fundo verde escuro. Texto branco: 'Tem uma foto que vende mais que o teu melhor serviço.', com 'melhor serviço' em amarelo. Abaixo: 'A fachada. É a primeira coisa que o cliente vê — e a única que ele consegue conferir sem sair de casa.' Logo Tchê Sites no topo e '03 DEZ · 01/04' à direita."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Fundo verde escuro. Título: 'Três passos, com o celular'. Três itens numerados em amarelo: 1) De dia, sol a favor — entre 9h e 15h, fachada na sombra parece abandonada; 2) Placa e número legíveis — se o número não aparece na foto, a pessoa passa reto; 3) Do ângulo de quem chega — de longe, na altura dos olhos, com a rua aparecendo."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Fundo creme. Título: 'Banco de imagem × tua fachada'. Dois blocos: 'Foto de banco de imagem', de borda vermelha — vidro limpo, luz perfeita, gente que não existe, bonita e sem prova nenhuma; 'Tua fachada de verdade', de borda verde — placa torta, sombra de árvore e tudo, é o que faz o cliente acreditar que o lugar existe."
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Fundo amarelo com texto em grafite: 'Tira a foto hoje, de celular mesmo'. Abaixo: 'Dia claro, placa visível, número na porta. Depois troca no Google e no perfil.' Botão verde escuro: 'Manda a tua foto no direct →'. Logo Tchê Sites no topo e '@tchesites' no rodapé."
+    }
+  ]
+}
