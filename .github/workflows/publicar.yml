@@ -3,7 +3,11 @@ name: publicar
 on:
   schedule:
     # 11:00 UTC = 08:00 em São Paulo (o Brasil não tem horário de verão).
+    # O GitHub pode atrasar ou descartar um cron sob carga; o segundo horário
+    # cai aos 30 min de atraso e ainda publica (tolerância de 60). Se os dois
+    # dispararem, a deduplicação por estado impede post duplicado.
     - cron: '0 11 * * *'
+    - cron: '30 11 * * *'
   workflow_dispatch:
     inputs:
       data:
