@@ -37,7 +37,11 @@ test('dia pulado nao publica', () => {
 });
 
 test('dia sem post aprovado nao publica', () => {
-  const r = selecionarPost(cal, {
+  // O calendário real muda de status a cada post; o teste fixa a linha em
+  // planejado para não depender do dia em que a suíte roda.
+  const planejado = structuredClone(cal);
+  planejado.posts.find((p) => p.data === '2026-12-01').status = 'planejado';
+  const r = selecionarPost(planejado, {
     data: '2026-12-01',
     agora: new Date('2026-12-01T11:00:00Z'),
   });
