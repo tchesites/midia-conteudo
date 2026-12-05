@@ -41,6 +41,20 @@ function validarPost(post, pasta) {
   return erros;
 }
 
+function gravarCalendarioPublicado(caminho, data, dados) {
+  const calendario = JSON.parse(fs.readFileSync(caminho, 'utf8'));
+  const post = calendario.posts.find((p) => p.data === data);
+  if (!post) throw new Error(`linha do calendário desapareceu para ${data}`);
+  post.status = 'publicado';
+  post.mediaId = dados.mediaId;
+  post.publicadoEm = dados.publicadoEm;
+  if (dados.permalink) post.permalink = dados.permalink;
+
+  const tmp = `${caminho}.tmp`;
+  fs.writeFileSync(tmp, `${JSON.stringify(calendario, null, 2)}\n`, 'utf8');
+  fs.renameSync(tmp, caminho);
+}
+
 export async function publicarDoDia({
   repoDir,
   data,
@@ -63,7 +77,10 @@ export async function publicarDoDia({
 
   const selecao = selecionarPost(cal, { data, agora });
   if (selecao.acao === 'pular') return { resultado: 'pulado', motivo: selecao.motivo };
-  if (selecao.acao === 'ignorar') return { resultado: 'ignorado', motivo: selecao.motivo };
+  if (selecao.acao === 'ignorar' || selecao.acao === 'aguardar') {
+    return { resultado: 'ignorado', motivo: selecao.motivo };
+  }
+  if (selecao.acao === 'alertar') return { resultado: 'falhou', motivo: selecao.motivo };
 
   const post = selecao.post;
   const pasta = post.pasta;
@@ -95,37 +112,44 @@ export async function publicarDoDia({
     };
   }
 
-  const cli = criarCliente({ token, igUserId, fetchImpl, dormir });
-
-  // Reconciliação: se a conta já tem esse post (publicação anterior cujo commit de
-  // estado falhou), adota o id existente em vez de publicar de novo.
-  const recentes = await cli.listarMidia({ limite: 25 });
-  const jaNaConta = recentes.find(
-    (m) => (m.caption ?? '').slice(0, 120) === meta.legenda.slice(0, 120),
-  );
-  if (jaNaConta) {
-    estado = registrar(estado, data, {
-      mediaId: jaNaConta.id,
-      permalink: jaNaConta.permalink ?? null,
-      publicadoEm: jaNaConta.timestamp ?? new Date().toISOString(),
-      tentativas: (estado.publicados[data]?.tentativas ?? 0) + 1,
-      reconciliado: true,
-    });
-    gravarEstado(caminhoEstado, estado);
-    return { resultado: 'publicado', motivo: 'reconciliado com a conta', mediaId: jaNaConta.id };
-  }
-
   try {
+    const cli = criarCliente({ token, igUserId, fetchImpl, dormir });
+
+    // Reconcile publication if the previous run failed before committing state.
+    const recentes = await cli.listarMidia({ limite: 25 });
+    const jaNaConta = recentes.find((m) => {
+      if ((m.caption ?? '') !== meta.legenda || !m.timestamp) return false;
+      const dataPublicacao = new Date(m.timestamp);
+      return Number.isFinite(dataPublicacao.getTime())
+        && dataPublicacao.toISOString().slice(0, 10) === data;
+    });
+    if (jaNaConta) {
+      const publicadoEm = jaNaConta.timestamp ?? new Date().toISOString();
+      estado = registrar(estado, data, {
+        mediaId: jaNaConta.id,
+        permalink: jaNaConta.permalink ?? null,
+        publicadoEm,
+        tentativas: (estado.publicados[data]?.tentativas ?? 0) + 1,
+        reconciliado: true,
+      });
+      gravarEstado(caminhoEstado, estado);
+      gravarCalendarioPublicado(caminhoCal, data, {
+        mediaId: jaNaConta.id,
+        permalink: jaNaConta.permalink,
+        publicadoEm,
+      });
+      return { resultado: 'publicado', motivo: 'reconciliado com a conta', mediaId: jaNaConta.id };
+    }
+
     const carrossel = meta.formato === 'carrossel';
     const itens = [];
-    for (const [i, slide] of meta.slides.entries()) {
+    for (const slide of meta.slides) {
       const r = await cli.criarItem({
         imageUrl: `${midiaBaseUrl}/${pasta}/${slide.arquivo}`,
         alt: slide.alt,
         isCarousel: carrossel,
       });
       itens.push(r.id);
-      void i;
     }
 
     const containerId = carrossel
@@ -134,14 +158,15 @@ export async function publicarDoDia({
 
     await cli.esperarPronto(containerId);
     const publicado = await cli.publicar(containerId);
-
+    const publicadoEm = new Date().toISOString();
     estado = registrar(estado, data, {
       mediaId: publicado.id,
       permalink: null,
-      publicadoEm: new Date().toISOString(),
+      publicadoEm,
       tentativas: (estado.publicados[data]?.tentativas ?? 0) + 1,
     });
     gravarEstado(caminhoEstado, estado);
+    gravarCalendarioPublicado(caminhoCal, data, { mediaId: publicado.id, publicadoEm });
 
     return { resultado: 'publicado', motivo: 'publicado agora', mediaId: publicado.id };
   } catch (erro) {

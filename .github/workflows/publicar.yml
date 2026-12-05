@@ -43,22 +43,23 @@ jobs:
 
       - name: publicar o post do dia
         run: |
-          node scripts/publicar.mjs \
-            ${DATA:+--data "$DATA"} \
-            ${DRY_RUN}
+          args=()
+          if [[ -n "$DATA" ]]; then args+=(--data "$DATA"); fi
+          if [[ "$DRY_RUN" == "true" ]]; then args+=(--dry-run); fi
+          node scripts/publicar.mjs "${args[@]}"
         env:
           DATA: ${{ inputs.data }}
-          DRY_RUN: ${{ inputs.dry_run == true && '--dry-run' || '' }}
+          DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
 
-      - name: registrar estado
+      - name: registrar estado e calendário
         if: always()
         run: |
-          if ! git diff --quiet estado/; then
+          if ! git diff --quiet -- estado/ calendario/; then
             git config user.name "midia-bot"
             git config user.email "bot@tchesites.com.br"
-            git add estado/
+            git add estado/ calendario/
             git commit -m "chore: estado $(date -u +%F)"
             git push
           fi
@@ -69,9 +70,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -f falha.txt ]; then
-            gh issue create \
-              --title "Falha ao publicar em $(date -u +%F)" \
-              --body-file falha.txt
+            TITLE="Falha ao publicar em $(date -u +%F)"
+            if gh issue list --state open --limit 100 --json title --jq '.[].title' | grep -Fxq "$TITLE"; then
+              echo "Issue já aberta: $TITLE"
+            else
+              gh issue create --title "$TITLE" --body-file falha.txt
+            fi
           else
             echo "sem falha.txt: falha antes da publicação"
           fi

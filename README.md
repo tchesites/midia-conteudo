@@ -22,10 +22,13 @@ Token, credencial e dado de cliente. O token fica em GitHub Secrets
 
 O workflow `.github/workflows/publicar.yml` roda todo dia às 11:00 UTC (08:00 de
 Brasília), lê a linha do dia no calendário e publica se `status` for `aprovado`.
-Depois grava o resultado em `estado/publicados.json` e commita.
+Depois grava o resultado em `estado/publicados.json`, atualiza a linha do
+calendário para `publicado` com o ID e horário, e commita os dois arquivos.
 
 - `status: "pulado"` encerra sem alerta.
-- Atraso acima de 60 minutos não publica: abre issue.
+- Execução manual antes do horário não publica.
+- Atraso acima de 60 minutos ou falta de aprovação não publica e abre uma issue
+  (sem duplicar uma issue já aberta para aquele dia).
 - Arte faltando, slide sem alt ou legenda acima de 2200 caracteres: não publica,
   abre issue.
 

@@ -36,6 +36,13 @@ test('dia pulado nao publica', () => {
   assert.match(r.motivo, /pulado/);
 });
 
+test('post marcado publicado e ignorado mesmo apos horario limite', () => {
+  const r = selecionarPost(cal, {
+    data: '2026-12-01',
+    agora: new Date('2026-12-01T12:30:00Z'),
+  });
+  assert.equal(r.acao, 'ignorar');
+});
 test('dia sem post aprovado nao publica', () => {
   // O calendário real muda de status a cada post; o teste fixa a linha em
   // planejado para não depender do dia em que a suíte roda.
@@ -45,11 +52,11 @@ test('dia sem post aprovado nao publica', () => {
     data: '2026-12-01',
     agora: new Date('2026-12-01T11:00:00Z'),
   });
-  assert.equal(r.acao, 'ignorar');
+  assert.equal(r.acao, 'alertar');
   assert.match(r.motivo, /planejado/);
 });
 
-test('aprovado publica no horario e 30 min atrasado, desiste apos 60', () => {
+test('aprovado publica no horario e 30 min atrasado, alerta apos 60', () => {
   const aprovado = structuredClone(cal);
   aprovado.posts[0].status = 'aprovado';
 
@@ -69,16 +76,35 @@ test('aprovado publica no horario e 30 min atrasado, desiste apos 60', () => {
     data: '2026-12-01',
     agora: new Date('2026-12-01T12:01:00Z'),
   });
-  assert.equal(atrasado61.acao, 'ignorar');
+  assert.equal(atrasado61.acao, 'alertar');
   assert.match(atrasado61.motivo, /atraso/);
 });
 
-test('data sem linha no calendario e ignorada', () => {
+test('nao publica antes do horario mesmo em execucao manual', () => {
+  const aprovado = structuredClone(cal);
+  aprovado.posts[0].status = 'aprovado';
+  const r = selecionarPost(aprovado, {
+    data: '2026-12-01',
+    agora: new Date('2026-12-01T10:59:00Z'),
+  });
+  assert.equal(r.acao, 'aguardar');
+});
+
+test('alerta quando a linha do dia ainda nao foi aprovada', () => {
+  const r = selecionarPost(cal, {
+    data: '2026-12-04',
+    agora: new Date('2026-12-04T11:00:00Z'),
+  });
+  assert.equal(r.acao, 'alertar');
+  assert.match(r.motivo, /status aprovado/i);
+});
+
+test('data sem linha no calendario gera alerta', () => {
   const r = selecionarPost(cal, {
     data: '2027-01-01',
     agora: new Date('2027-01-01T11:00:00Z'),
   });
-  assert.equal(r.acao, 'ignorar');
+  assert.equal(r.acao, 'alertar');
   assert.match(r.motivo, /sem linha/);
   assert.equal(r.post, null);
 });

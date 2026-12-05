@@ -8,6 +8,15 @@ test('estado inicial vazio nao considera nada publicado', () => {
   assert.equal(jaPublicado(e, '2026-12-01'), false);
 });
 
+test('tentativa com erro nao bloqueia uma nova tentativa', () => {
+  const e = { publicados: { '2026-12-01': { mediaId: null, publicadoEm: null, erro: 'token ausente' } } };
+  assert.equal(jaPublicado(e, '2026-12-01'), false);
+});
+
+test('registro manual continua contando como publicado sem mediaId', () => {
+  const e = { publicados: { '2026-12-01': { mediaId: null, manual: true } } };
+  assert.equal(jaPublicado(e, '2026-12-01'), true);
+});
 test('registrar cria a linha e marca como publicado', () => {
   const e = registrar(
     { publicados: {} },

@@ -84,6 +84,19 @@ test('imagem unica: cria 1 container, publica e grava mediaId', async () => {
   assert.match(f.chamadas[1].url, /\/media$/);
   const estado = JSON.parse(fs.readFileSync(path.join(repoDir, 'estado', 'publicados.json'), 'utf8'));
   assert.equal(estado.publicados['2026-12-01'].mediaId, 'media-1');
+  const calendario = JSON.parse(fs.readFileSync(path.join(repoDir, 'calendario', '2026-12.json'), 'utf8'));
+  assert.equal(calendario.posts[0].status, 'publicado');
+  assert.equal(calendario.posts[0].mediaId, 'media-1');
+});
+
+test('post do dia sem aprovacao falha sem chamar a API', async () => {
+  const repoDir = repoFake({ status: 'planejado' });
+  const f = fakeFetch();
+  const r = await publicarDoDia({ ...base, repoDir, data: '2026-12-01', agora: AGORA, fetchImpl: f });
+
+  assert.equal(r.resultado, 'falhou');
+  assert.match(r.motivo, /status planejado/);
+  assert.equal(f.chamadas.length, 0);
 });
 
 test('carrossel cria 3 itens + 1 container CAROUSEL e publica', async () => {
@@ -173,7 +186,7 @@ test('status pulado devolve resultado pulado sem alerta', async () => {
   assert.equal(f.chamadas.length, 0);
 });
 
-test('atraso acima da tolerancia nao publica', async () => {
+test('atraso acima da tolerancia falha para acionar alerta', async () => {
   const repoDir = repoFake();
   const f = fakeFetch();
   const r = await publicarDoDia({
@@ -184,7 +197,7 @@ test('atraso acima da tolerancia nao publica', async () => {
     fetchImpl: f,
   });
 
-  assert.equal(r.resultado, 'ignorado');
+  assert.equal(r.resultado, 'falhou');
   assert.match(r.motivo, /atraso/);
   assert.equal(f.chamadas.length, 0);
 });

@@ -52,21 +52,29 @@ function instanteAgendado(data, horario) {
 export function selecionarPost(cal, { data, agora, toleranciaMin = TOLERANCIA_PADRAO_MIN }) {
   const post = (cal.posts ?? []).find((p) => p.data === data) ?? null;
 
-  if (!post) return { acao: 'ignorar', motivo: `sem linha no calendário para ${data}`, post: null };
+  if (!post) return { acao: 'alertar', motivo: `sem linha no calendário para ${data}`, post: null };
 
   if (post.status === 'pulado') {
     return { acao: 'pular', motivo: `pulado: ${post.motivo ?? 'sem motivo registrado'}`, post };
   }
 
+  if (post.status === 'publicado') {
+    return { acao: 'ignorar', motivo: 'já marcado como publicado no calendário', post };
+  }
+
   const agendado = instanteAgendado(post.data, cal.horarioPadrao ?? '08:00');
   const atrasoMin = Math.round((agora.getTime() - agendado.getTime()) / 60000);
 
+  if (atrasoMin < 0) {
+    return { acao: 'aguardar', motivo: `horário ainda não chegou (${cal.horarioPadrao ?? '08:00'})`, post };
+  }
+
   if (atrasoMin > toleranciaMin) {
-    return { acao: 'ignorar', motivo: `atraso de ${atrasoMin} min (limite ${toleranciaMin})`, post };
+    return { acao: 'alertar', motivo: `atraso de ${atrasoMin} min (limite ${toleranciaMin})`, post };
   }
 
   if (post.status !== 'aprovado') {
-    return { acao: 'ignorar', motivo: `status ${post.status}`, post };
+    return { acao: 'alertar', motivo: `status ${post.status}; esperado status aprovado`, post };
   }
 
   return { acao: 'publicar', motivo: 'aprovado e no horário', post };

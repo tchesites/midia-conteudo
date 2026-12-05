@@ -14,7 +14,8 @@ export function lerEstado(caminho) {
 }
 
 export function jaPublicado(estado, data) {
-  return Boolean(estado?.publicados?.[data]);
+  const registro = estado?.publicados?.[data];
+  return Boolean(registro && (registro.mediaId || registro.manual === true));
 }
 
 export function registrar(estado, data, dados) {
