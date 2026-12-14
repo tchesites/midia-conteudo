@@ -18,6 +18,21 @@ do Instagram baixa as artes de uma URL pública.
 Token, credencial e dado de cliente. O token fica em GitHub Secrets
 (`IG_ACCESS_TOKEN`, `IG_USER_ID`). Nada de conteúdo de proposta ou financeiro.
 
+## Operação (lembrete rápido)
+
+- **Agendador:** GitHub Actions — roda na nuvem; **não precisa do computador ligado**.
+- **Painel:** https://github.com/tchesites/midia-conteudo/actions
+- **Rotina:** todo dia às **09:00 de Brasília** (12:00 UTC, com segunda tentativa
+  às 12:30 UTC). Publica a primeira linha da data no calendário.
+- **Conta:** @tchesites (`IG_USER_ID` = `17841408527145326`).
+- **Secrets já configurados no repo:** `IG_ACCESS_TOKEN` e `IG_USER_ID` (nunca
+  versionar os valores). O token atual foi gerado no painel da Meta, em
+  **Tchê Sites Publicação → API do Instagram (login unificado) → Gerar token**.
+- **API:** `graph.facebook.com`; as mídias públicas são servidas via
+  `raw.githubusercontent.com/tchesites/midia-conteudo/main/midia`.
+- **Posts extras ou publicação agora:** `workflow_dispatch` com `pasta` +
+  `agora=true`, ou `node scripts/publicar.mjs --pasta <pasta> --agora`.
+
 ## Como publica
 
 O workflow `.github/workflows/publicar.yml` roda todo dia às 12:00 UTC (09:00 de
