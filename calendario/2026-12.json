@@ -144,7 +144,9 @@
       "pasta": "2026-12-14-antes-depois-cliente",
       "formato": "carrossel",
       "horario": "17:30",
-      "status": "aprovado"
+      "status": "publicado",
+      "mediaId": "18425946214081445",
+      "publicadoEm": "2026-12-14T20:52:21.420Z"
     },
     {
       "data": "2026-12-15",

@@ -8,11 +8,10 @@
       "manual": true
     },
     "2026-12-14": {
-      "mediaId": null,
+      "mediaId": "18425946214081445",
       "permalink": null,
-      "publicadoEm": null,
-      "tentativas": 1,
-      "erro": "token ausente"
+      "publicadoEm": "2026-12-14T20:52:21.420Z",
+      "tentativas": 2
     }
   }
 }
