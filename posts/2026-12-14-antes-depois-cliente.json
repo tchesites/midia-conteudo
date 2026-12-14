@@ -1,0 +1,23 @@
+{
+  "data": "2026-12-14",
+  "formato": "carrossel",
+  "legenda": "Bah, esse é um caso real: o cliente já tinha site. O problema não era existir — era fazer o cliente caçar preço e informação no lugar errado.\n\nO site antigo ainda pedia escolher uma unidade que nem existe mais. As páginas de cada acomodação mostravam preços desencontrados. Quem chegava pra decidir tinha que garimpar.\n\nA versão nova resolve em uma navegação: uma unidade só, tabela oficial de preços na frente, fotos reais por acomodação e confirmação de maioridade antes de entrar. O cliente entende onde está, o que custa e como falar.\n\nMesmo negócio, outra experiência. E sem inventar número nem depoimento: é só o que o projeto entregou.\n\nSe o teu site também parece de outra época, manda o link no direct que a gente olha.\n\n#TcheSites #SiteInstitucional #PequenosNegocios #PresencaDigital #RS",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Fundo creme. Texto em preto: 'Antes e depois de um cliente real.', com 'real' em verde. Abaixo: 'Ele já tinha site. O problema não era existir — era fazer o cliente caçar preço e informação no lugar errado.' Logo Tchê Sites no topo e '14 DEZ · 01/04' à direita. Rodapé: 'Tchê, teu negócio no digital.' e '@tchesites'."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Fundo creme. Título: 'Site antigo × site novo'. Dois blocos: 'Antes', de borda vermelha — pedia escolher uma unidade que nem existe mais e espalhava preços desencontrados nas páginas de cada acomodação; 'Depois', de borda verde — uma unidade só, tabela oficial na frente, fotos reais e confirmação de maioridade antes de entrar."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Fundo creme. Título: 'O que ficou mais fácil'. Lista com quatro itens marcados por check verde: achar endereço, telefone e preço sem passar por três menus; ver fotos reais de cada tipo de acomodação antes de decidir; confirmar a maioridade logo na entrada, com aviso claro; ligar no telefone à vista, sem formulário e sem cadastro. Fecho em verde: 'Mesmo negócio. Outra experiência.'"
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Fundo amarelo com texto em grafite: 'Teu site tem coisa velha travando o cliente?'. Abaixo: 'A gente olha o que existe, aponta o que trocar primeiro e coloca uma versão nova no ar.' Botão verde escuro: 'Manda o teu site no direct →'. Logo Tchê Sites no topo e '@tchesites' no rodapé."
+    }
+  ]
+}

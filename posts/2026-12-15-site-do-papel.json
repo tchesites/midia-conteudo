@@ -1,0 +1,27 @@
+{
+  "data": "2026-12-15",
+  "formato": "carrossel",
+  "legenda": "Tem uma pergunta que sempre aparece: \"e como é que o site sai do papel?\". Não é abrindo um editor e saindo clicando.\n\nPrimeiro a gente escuta o negócio: o que tu vende, quem te procura e quais perguntas mais chegam no direct. Depois desenha o caminho: quais páginas existem e qual ação o cliente pode tomar em cada uma. Só então vira texto, foto, layout e, por fim, código.\n\nDo teu lado, o que ajuda é simples: lista de serviços com preço ou faixa, fotos reais, endereço, horário, WhatsApp e as três perguntas que o cliente mais repete.\n\nCom isso em mãos, a conversa anda mais rápido. Se tu já tem uma ideia parada na gaveta, manda um oi no direct.\n\n#TcheSites #CriacaoDeSites #Processo #PequenosNegocios #RS",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Fundo verde escuro. Texto branco: 'Como um site sai do papel.', com 'papel' em amarelo. Abaixo: 'Não é abrir um editor e sair clicando. Antes do código, tem conversa, mapa e rascunho — nessa ordem.' Logo Tchê Sites no topo e '15 DEZ · 01/05' à direita. Rodapé: 'Tchê, teu negócio no digital.' e '@tchesites'."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Fundo verde escuro. Título: 'Três passos até a primeira tela'. Três itens numerados em amarelo: 1) Escutar o negócio — entender o que tu vende, quem te procura e quais perguntas mais chegam no direct; 2) Desenhar o caminho — decidir quais páginas existem e qual ação o cliente pode tomar em cada uma; 3) Escrever e montar — texto, foto e layout no mesmo lugar, só depois vira código e vai pro ar."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Fundo creme. Título: 'Antes da conversa, junta isso'. Lista com quatro itens marcados por check verde: lista de serviços com preço ou faixa de preço; fotos reais do lugar, da fachada e do que tu faz; endereço, horário e o número do WhatsApp que tu usa; as três perguntas que o cliente mais repete. Fecho em verde: 'Com isso em mãos, a conversa anda mais rápido.'"
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Fundo creme. Título: 'No papel × no ar'. Dois blocos: 'No papel', de borda vermelha — a ideia tá na cabeça, cada um lembra de um jeito e o texto ainda não existe; 'No ar', de borda verde — um link que abre no celular, com texto aprovado, foto certa e botão de WhatsApp funcionando."
+    },
+    {
+      "arquivo": "05.jpg",
+      "alt": "Fundo amarelo com texto em grafite: 'Tem uma ideia parada na gaveta?'. Abaixo: 'Conta o que precisa. A gente diz o que dá pra colocar no ar e em quanto tempo.' Botão verde escuro: 'Manda um oi no direct →'. Logo Tchê Sites no topo e '@tchesites' no rodapé."
+    }
+  ]
+}
