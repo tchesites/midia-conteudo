@@ -17,6 +17,35 @@ test('calendario valido nao devolve erro', () => {
   assert.deepEqual(validarCalendario(cal), []);
 });
 
+test('aceita mais de um post no mesmo dia com pastas diferentes', () => {
+  const multi = structuredClone(cal);
+  multi.posts.push({
+    data: '2026-12-14',
+    tipo: 'declaracao',
+    tema: 'dark',
+    slug: 'extra',
+    pasta: '2026-12-14-extra',
+    formato: 'imagem',
+    status: 'aprovado',
+  });
+  assert.deepEqual(validarCalendario(multi), []);
+});
+
+test('recusa pasta duplicada', () => {
+  const multi = structuredClone(cal);
+  multi.posts.push({
+    data: '2026-12-14',
+    tipo: 'declaracao',
+    tema: 'dark',
+    slug: 'extra',
+    pasta: '2026-12-14-antes-depois-cliente',
+    formato: 'imagem',
+    status: 'aprovado',
+  });
+  const erros = validarCalendario(multi).join(' | ');
+  assert.match(erros, /pasta duplicada/i);
+});
+
 test('valida formato, status e pasta ausente', () => {
   const quebrado = {
     ...cal,
@@ -122,6 +151,35 @@ test('horario proprio invalido e recusado na validacao', () => {
   comHorario.posts.find((p) => p.data === '2026-12-14').horario = '25:99';
   const erros = validarCalendario(comHorario).join(' | ');
   assert.match(erros, /horário inválido/i);
+});
+
+test('seleciona post extra por pasta e publica fora do horario quando solicitado', () => {
+  const multi = structuredClone(cal);
+  multi.posts.push({
+    data: '2026-12-14',
+    tipo: 'imagem',
+    tema: 'dark',
+    slug: 'extra',
+    pasta: '2026-12-14-extra',
+    formato: 'imagem',
+    status: 'aprovado',
+  });
+  const antes = new Date('2026-12-14T10:00:00Z');
+
+  const aguardando = selecionarPost(multi, {
+    pasta: '2026-12-14-extra',
+    agora: antes,
+  });
+  assert.equal(aguardando.acao, 'aguardar');
+  assert.equal(aguardando.post.pasta, '2026-12-14-extra');
+
+  const agoraSim = selecionarPost(multi, {
+    pasta: '2026-12-14-extra',
+    agora: antes,
+    ignorarHorario: true,
+  });
+  assert.equal(agoraSim.acao, 'publicar');
+  assert.equal(agoraSim.post.pasta, '2026-12-14-extra');
 });
 
 test('alerta quando a linha do dia ainda nao foi aprovada', () => {

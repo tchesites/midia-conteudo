@@ -41,10 +41,10 @@ function validarPost(post, pasta) {
   return erros;
 }
 
-function gravarCalendarioPublicado(caminho, data, dados) {
+function gravarCalendarioPublicado(caminho, pasta, dados) {
   const calendario = JSON.parse(fs.readFileSync(caminho, 'utf8'));
-  const post = calendario.posts.find((p) => p.data === data);
-  if (!post) throw new Error(`linha do calendário desapareceu para ${data}`);
+  const post = calendario.posts.find((p) => p.pasta === pasta);
+  if (!post) throw new Error(`linha do calendário desapareceu para ${pasta}`);
   post.status = 'publicado';
   post.mediaId = dados.mediaId;
   post.publicadoEm = dados.publicadoEm;
@@ -58,6 +58,8 @@ function gravarCalendarioPublicado(caminho, data, dados) {
 export async function publicarDoDia({
   repoDir,
   data,
+  pasta: pastaAlvo = null,
+  ignorarHorario = false,
   agora = new Date(),
   dryRun = false,
   token,
@@ -66,7 +68,11 @@ export async function publicarDoDia({
   dormir,
   midiaBaseUrl = 'https://raw.githubusercontent.com/tchesites/midia-conteudo/main/midia',
 }) {
-  const mes = data.slice(0, 7);
+  const dataAlvo = data ?? (pastaAlvo ? String(pastaAlvo).slice(0, 10) : null);
+  if (!dataAlvo || !/^\d{4}-\d{2}-\d{2}$/.test(dataAlvo)) {
+    return { resultado: 'falhou', motivo: 'data inválida ou ausente' };
+  }
+  const mes = dataAlvo.slice(0, 7);
   const caminhoCal = path.join(repoDir, 'calendario', `${mes}.json`);
   const cal = lerCalendario(caminhoCal);
 
@@ -75,7 +81,7 @@ export async function publicarDoDia({
     return { resultado: 'falhou', motivo: `calendário inválido: ${errosCal.join('; ')}` };
   }
 
-  const selecao = selecionarPost(cal, { data, agora });
+  const selecao = selecionarPost(cal, { data: dataAlvo, agora, pasta: pastaAlvo, ignorarHorario });
   if (selecao.acao === 'pular') return { resultado: 'pulado', motivo: selecao.motivo };
   if (selecao.acao === 'ignorar' || selecao.acao === 'aguardar') {
     return { resultado: 'ignorado', motivo: selecao.motivo };
@@ -84,11 +90,12 @@ export async function publicarDoDia({
 
   const post = selecao.post;
   const pasta = post.pasta;
+  const chave = pasta;
   const caminhoEstado = path.join(repoDir, 'estado', 'publicados.json');
   let estado = lerEstado(caminhoEstado);
 
-  if (jaPublicado(estado, data)) {
-    return { resultado: 'ignorado', motivo: `já publicado em ${estado.publicados[data].publicadoEm ?? 'data desconhecida'}` };
+  if (jaPublicado(estado, chave)) {
+    return { resultado: 'ignorado', motivo: `já publicado em ${estado.publicados[chave].publicadoEm ?? 'data desconhecida'}` };
   }
 
   const caminhoPost = path.join(repoDir, 'posts', `${pasta}.json`);
@@ -121,19 +128,19 @@ export async function publicarDoDia({
       if ((m.caption ?? '') !== meta.legenda || !m.timestamp) return false;
       const dataPublicacao = new Date(m.timestamp);
       return Number.isFinite(dataPublicacao.getTime())
-        && dataPublicacao.toISOString().slice(0, 10) === data;
+        && dataPublicacao.toISOString().slice(0, 10) === post.data;
     });
     if (jaNaConta) {
       const publicadoEm = jaNaConta.timestamp ?? new Date().toISOString();
-      estado = registrar(estado, data, {
+      estado = registrar(estado, chave, {
         mediaId: jaNaConta.id,
         permalink: jaNaConta.permalink ?? null,
         publicadoEm,
-        tentativas: (estado.publicados[data]?.tentativas ?? 0) + 1,
+        tentativas: (estado.publicados[chave]?.tentativas ?? 0) + 1,
         reconciliado: true,
       });
       gravarEstado(caminhoEstado, estado);
-      gravarCalendarioPublicado(caminhoCal, data, {
+      gravarCalendarioPublicado(caminhoCal, chave, {
         mediaId: jaNaConta.id,
         permalink: jaNaConta.permalink,
         publicadoEm,
@@ -159,22 +166,22 @@ export async function publicarDoDia({
     await cli.esperarPronto(containerId);
     const publicado = await cli.publicar(containerId);
     const publicadoEm = new Date().toISOString();
-    estado = registrar(estado, data, {
+    estado = registrar(estado, chave, {
       mediaId: publicado.id,
       permalink: null,
       publicadoEm,
-      tentativas: (estado.publicados[data]?.tentativas ?? 0) + 1,
+      tentativas: (estado.publicados[chave]?.tentativas ?? 0) + 1,
     });
     gravarEstado(caminhoEstado, estado);
-    gravarCalendarioPublicado(caminhoCal, data, { mediaId: publicado.id, publicadoEm });
+    gravarCalendarioPublicado(caminhoCal, chave, { mediaId: publicado.id, publicadoEm });
 
     return { resultado: 'publicado', motivo: 'publicado agora', mediaId: publicado.id };
   } catch (erro) {
-    estado = registrar(estado, data, {
+    estado = registrar(estado, chave, {
       mediaId: null,
       permalink: null,
       publicadoEm: null,
-      tentativas: (estado.publicados[data]?.tentativas ?? 0) + 1,
+      tentativas: (estado.publicados[chave]?.tentativas ?? 0) + 1,
       erro: erro.message,
     });
     gravarEstado(caminhoEstado, estado);
@@ -182,19 +189,23 @@ export async function publicarDoDia({
   }
 }
 
-// CLI: node scripts/publicar.mjs --data 2026-12-01 [--dry-run]
+// CLI: node scripts/publicar.mjs [--data 2026-12-01] [--pasta 2026-12-01-slug] [--agora] [--dry-run]
 if (process.argv[1] && process.argv[1].endsWith('publicar.mjs')) {
   const arg = (nome, padrao = null) => {
     const i = process.argv.indexOf(`--${nome}`);
     return i >= 0 ? process.argv[i + 1] : padrao;
   };
-  const data = arg('data', new Date().toISOString().slice(0, 10));
+  const pasta = arg('pasta');
+  const data = arg('data', pasta ? pasta.slice(0, 10) : new Date().toISOString().slice(0, 10));
+  const ignorarHorario = process.argv.includes('--agora');
   const dryRun = process.argv.includes('--dry-run');
   const repoDir = process.cwd();
 
   const resultado = await publicarDoDia({
     repoDir,
     data,
+    pasta,
+    ignorarHorario,
     dryRun,
     token: process.env.IG_ACCESS_TOKEN,
     igUserId: process.env.IG_USER_ID,
@@ -203,7 +214,7 @@ if (process.argv[1] && process.argv[1].endsWith('publicar.mjs')) {
   console.log(JSON.stringify(resultado, null, 2));
   const falhou = resultado.resultado === 'falhou';
   if (falhou) {
-    fs.writeFileSync(path.join(repoDir, 'falha.txt'), montarMensagemDeFalha(resultado, { data }));
+    fs.writeFileSync(path.join(repoDir, 'falha.txt'), montarMensagemDeFalha(resultado, { data, pasta }));
   }
   process.exit(falhou ? 1 : 0);
 }

@@ -11,8 +11,15 @@ on:
   workflow_dispatch:
     inputs:
       data:
-        description: 'Dia a publicar (YYYY-MM-DD). Vazio = hoje.'
+        description: 'Dia a publicar (YYYY-MM-DD). Vazio = hoje (ou deduzido da pasta).'
         required: false
+      pasta:
+        description: 'Pasta específica (ex.: 2026-12-14-extra). Vazio = post do dia.'
+        required: false
+      agora:
+        description: 'Publicar agora, ignorando data/horário agendados'
+        type: boolean
+        default: false
       dry_run:
         description: 'Ensaio: mostra o que faria, sem publicar'
         type: boolean
@@ -45,10 +52,14 @@ jobs:
         run: |
           args=()
           if [[ -n "$DATA" ]]; then args+=(--data "$DATA"); fi
+          if [[ -n "$PASTA" ]]; then args+=(--pasta "$PASTA"); fi
+          if [[ "$AGORA" == "true" ]]; then args+=(--agora); fi
           if [[ "$DRY_RUN" == "true" ]]; then args+=(--dry-run); fi
           node scripts/publicar.mjs "${args[@]}"
         env:
           DATA: ${{ inputs.data }}
+          PASTA: ${{ inputs.pasta }}
+          AGORA: ${{ inputs.agora == true && 'true' || 'false' }}
           DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}

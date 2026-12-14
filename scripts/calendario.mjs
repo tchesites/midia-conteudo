@@ -26,12 +26,10 @@ export function validarCalendario(cal) {
   const erros = [];
   if (!cal || !Array.isArray(cal.posts)) return ['calendário sem lista de posts'];
 
-  const vistas = new Set();
+  const pastas = new Set();
   for (const p of cal.posts) {
     const id = p.data ?? '(sem data)';
     if (!/^\d{4}-\d{2}-\d{2}$/.test(p.data ?? '')) erros.push(`${id}: data inválida`);
-    if (vistas.has(p.data)) erros.push(`${id}: data duplicada`);
-    vistas.add(p.data);
 
     if (!STATUS_VALIDOS.includes(p.status)) erros.push(`${id}: status inválido (${p.status})`);
 
@@ -39,6 +37,10 @@ export function validarCalendario(cal) {
       if (!FORMATOS_VALIDOS.includes(p.formato)) erros.push(`${id}: formato inválido (${p.formato})`);
       if (!p.pasta) erros.push(`${id}: pasta ausente`);
       if (!p.slug) erros.push(`${id}: slug ausente`);
+    }
+    if (p.pasta) {
+      if (pastas.has(p.pasta)) erros.push(`${id}: pasta duplicada (${p.pasta})`);
+      pastas.add(p.pasta);
     }
     if (p.horario != null && !HORARIO_RE.test(p.horario)) {
       erros.push(`${id}: horário inválido (${p.horario})`);
@@ -53,10 +55,19 @@ function instanteAgendado(data, horario) {
   return new Date(`${data}T${horario}:00-03:00`);
 }
 
-export function selecionarPost(cal, { data, agora, toleranciaMin = TOLERANCIA_PADRAO_MIN }) {
-  const post = (cal.posts ?? []).find((p) => p.data === data) ?? null;
+export function selecionarPost(cal, { data, agora, pasta, ignorarHorario = false, toleranciaMin = TOLERANCIA_PADRAO_MIN }) {
+  const posts = cal.posts ?? [];
+  const post = pasta
+    ? posts.find((p) => p.pasta === pasta) ?? null
+    : posts.find((p) => p.data === data) ?? null;
 
-  if (!post) return { acao: 'alertar', motivo: `sem linha no calendário para ${data}`, post: null };
+  if (!post) {
+    return {
+      acao: 'alertar',
+      motivo: pasta ? `sem linha no calendário para a pasta ${pasta}` : `sem linha no calendário para ${data}`,
+      post: null,
+    };
+  }
 
   if (post.status === 'pulado') {
     return { acao: 'pular', motivo: `pulado: ${post.motivo ?? 'sem motivo registrado'}`, post };
@@ -64,6 +75,13 @@ export function selecionarPost(cal, { data, agora, toleranciaMin = TOLERANCIA_PA
 
   if (post.status === 'publicado') {
     return { acao: 'ignorar', motivo: 'já marcado como publicado no calendário', post };
+  }
+
+  if (ignorarHorario) {
+    if (post.status !== 'aprovado') {
+      return { acao: 'alertar', motivo: `status ${post.status}; esperado status aprovado`, post };
+    }
+    return { acao: 'publicar', motivo: 'aprovado (publicação manual)', post };
   }
 
   const horario = post.horario ?? cal.horarioPadrao ?? '08:00';

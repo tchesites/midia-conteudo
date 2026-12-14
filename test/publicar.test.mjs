@@ -83,7 +83,7 @@ test('imagem unica: cria 1 container, publica e grava mediaId', async () => {
   assert.equal(f.chamadas.length, 4);
   assert.match(f.chamadas[1].url, /\/media$/);
   const estado = JSON.parse(fs.readFileSync(path.join(repoDir, 'estado', 'publicados.json'), 'utf8'));
-  assert.equal(estado.publicados['2026-12-01'].mediaId, 'media-1');
+  assert.equal(estado.publicados['2026-12-01-dezembro-decide'].mediaId, 'media-1');
   const calendario = JSON.parse(fs.readFileSync(path.join(repoDir, 'calendario', '2026-12.json'), 'utf8'));
   assert.equal(calendario.posts[0].status, 'publicado');
   assert.equal(calendario.posts[0].mediaId, 'media-1');
@@ -156,7 +156,7 @@ test('legenda acima de 2200 caracteres falha', async () => {
 });
 
 test('ja publicado nao chama a API', async () => {
-  const repoDir = repoFake({ estado: { publicados: { '2026-12-01': { mediaId: 'antigo' } } } });
+  const repoDir = repoFake({ estado: { publicados: { '2026-12-01-dezembro-decide': { mediaId: 'antigo' } } } });
   const f = fakeFetch();
   const r = await publicarDoDia({ ...base, repoDir, data: '2026-12-01', agora: AGORA, fetchImpl: f });
 
@@ -202,6 +202,80 @@ test('url publica padrao usa raw.githubusercontent.com', async () => {
     decodeURIComponent(String(criar.init.body).replace(/\+/g, ' ')),
     /image_url=https:\/\/raw\.githubusercontent\.com\/tchesites\/midia-conteudo\/main\/midia\/2026-12-01-dezembro-decide\/01-dezembro-decide\.jpg/,
   );
+});
+
+test('pasta especifica com ignorarHorario publica antes do horario', async () => {
+  const repoDir = repoFake();
+  const f = fakeFetch([
+    { body: { data: [] } },
+    { body: { id: 'container-1' } },
+    { body: { status_code: 'FINISHED' } },
+    { body: { id: 'media-manual' } },
+  ]);
+  const r = await publicarDoDia({
+    ...base,
+    repoDir,
+    pasta: '2026-12-01-dezembro-decide',
+    ignorarHorario: true,
+    agora: new Date('2026-12-01T10:00:00Z'),
+    fetchImpl: f,
+  });
+
+  assert.equal(r.resultado, 'publicado');
+  const estado = JSON.parse(fs.readFileSync(path.join(repoDir, 'estado', 'publicados.json'), 'utf8'));
+  assert.equal(estado.publicados['2026-12-01-dezembro-decide'].mediaId, 'media-manual');
+});
+
+test('publica dois posts no mesmo dia, um do dia e um manual', async () => {
+  const repoDir = repoFake();
+  const calPath = path.join(repoDir, 'calendario', '2026-12.json');
+  const calendario = JSON.parse(fs.readFileSync(calPath, 'utf8'));
+  calendario.posts.push({
+    data: '2026-12-01',
+    tipo: 'declaracao',
+    tema: 'dark',
+    slug: 'extra',
+    pasta: '2026-12-01-extra',
+    formato: 'imagem',
+    status: 'aprovado',
+  });
+  fs.writeFileSync(calPath, JSON.stringify(calendario));
+  fs.writeFileSync(
+    path.join(repoDir, 'posts', '2026-12-01-extra.json'),
+    JSON.stringify({
+      data: '2026-12-01',
+      formato: 'imagem',
+      legenda: 'Legenda extra',
+      slides: [{ arquivo: '01-extra.jpg', alt: 'Slide extra' }],
+    }),
+  );
+
+  const respostas = () => fakeFetch([
+    { body: { data: [] } },
+    { body: { id: 'container' } },
+    { body: { status_code: 'FINISHED' } },
+    { body: { id: 'media-x' } },
+  ]);
+
+  const r1 = await publicarDoDia({ ...base, repoDir, data: '2026-12-01', agora: AGORA, fetchImpl: respostas() });
+  assert.equal(r1.resultado, 'publicado');
+
+  const r2 = await publicarDoDia({
+    ...base,
+    repoDir,
+    pasta: '2026-12-01-extra',
+    ignorarHorario: true,
+    agora: AGORA,
+    fetchImpl: respostas(),
+  });
+  assert.equal(r2.resultado, 'publicado');
+
+  const estado = JSON.parse(fs.readFileSync(path.join(repoDir, 'estado', 'publicados.json'), 'utf8'));
+  assert.ok(estado.publicados['2026-12-01-dezembro-decide']);
+  assert.ok(estado.publicados['2026-12-01-extra']);
+  const depois = JSON.parse(fs.readFileSync(calPath, 'utf8'));
+  assert.equal(depois.posts[0].status, 'publicado');
+  assert.equal(depois.posts[1].status, 'publicado');
 });
 
 test('atraso acima da tolerancia falha para acionar alerta', async () => {
