@@ -5,7 +5,7 @@ export function criarCliente({
   token,
   igUserId,
   fetchImpl = fetch,
-  baseUrl = 'https://graph.instagram.com',
+  baseUrl = 'https://graph.facebook.com',
   versao = 'v23.0',
   dormir = (ms) => new Promise((r) => setTimeout(r, ms)),
 }) {

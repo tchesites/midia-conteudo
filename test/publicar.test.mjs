@@ -186,6 +186,24 @@ test('status pulado devolve resultado pulado sem alerta', async () => {
   assert.equal(f.chamadas.length, 0);
 });
 
+test('url publica padrao usa raw.githubusercontent.com', async () => {
+  const repoDir = repoFake();
+  const f = fakeFetch([
+    { body: { data: [] } },
+    { body: { id: 'container-1' } },
+    { body: { status_code: 'FINISHED' } },
+    { body: { id: 'media-1' } },
+  ]);
+  const { midiaBaseUrl: _ignorada, ...semMidiaBaseUrl } = base;
+  await publicarDoDia({ ...semMidiaBaseUrl, repoDir, data: '2026-12-01', agora: AGORA, fetchImpl: f });
+  const criar = f.chamadas.find((c) => decodeURIComponent(String(c.init.body ?? '')).includes('image_url='));
+  assert.ok(criar, 'deveria criar o container com image_url');
+  assert.match(
+    decodeURIComponent(String(criar.init.body).replace(/\+/g, ' ')),
+    /image_url=https:\/\/raw\.githubusercontent\.com\/tchesites\/midia-conteudo\/main\/midia\/2026-12-01-dezembro-decide\/01-dezembro-decide\.jpg/,
+  );
+});
+
 test('atraso acima da tolerancia falha para acionar alerta', async () => {
   const repoDir = repoFake();
   const f = fakeFetch();

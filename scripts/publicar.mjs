@@ -64,7 +64,7 @@ export async function publicarDoDia({
   igUserId,
   fetchImpl,
   dormir,
-  midiaBaseUrl = 'https://tchesites.github.io/midia-conteudo/midia',
+  midiaBaseUrl = 'https://raw.githubusercontent.com/tchesites/midia-conteudo/main/midia',
 }) {
   const mes = data.slice(0, 7);
   const caminhoCal = path.join(repoDir, 'calendario', `${mes}.json`);

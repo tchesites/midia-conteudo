@@ -32,6 +32,13 @@ test('cria item de carrossel com alt_text e is_carousel_item', async () => {
   assert.match(f.chamadas[0].url, /v23\.0\/17841\/media/);
 });
 
+test('usa graph.facebook.com como host padrao', async () => {
+  const f = fakeFetch([{ body: { id: 'c1' } }]);
+  const cli = criarCliente({ token: 't', igUserId: '17841', fetchImpl: f });
+  await cli.criarItem({ imageUrl: 'https://x/1.jpg', alt: 'Slide 1' });
+  assert.match(f.chamadas[0].url, /^https:\/\/graph\.facebook\.com\/v23\.0\/17841\/media/);
+});
+
 test('cria carrossel com children em ordem', async () => {
   const f = fakeFetch([{ body: { id: 'car' } }]);
   const cli = criarCliente({ token: 't', igUserId: '17841', fetchImpl: f });
