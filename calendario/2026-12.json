@@ -1,7 +1,7 @@
 {
   "mes": "2026-12",
   "fuso": "America/Sao_Paulo",
-  "horario_padrao": "08:00",
+  "horario_padrao": "09:00",
   "legenda": "Calendario de publicacao. status: pulado | planejado | rascunho | aprovado | publicado | falhou. O agendador publica apenas status=aprovado na data e horario indicados, e muda para publicado.",
   "posts": [
     {
@@ -143,7 +143,8 @@
       "slug": "antes-depois-cliente",
       "pasta": "2026-12-14-antes-depois-cliente",
       "formato": "carrossel",
-      "status": "planejado"
+      "horario": "17:30",
+      "status": "aprovado"
     },
     {
       "data": "2026-12-15",
@@ -153,7 +154,7 @@
       "slug": "site-do-papel",
       "pasta": "2026-12-15-site-do-papel",
       "formato": "carrossel",
-      "status": "planejado"
+      "status": "aprovado"
     },
     {
       "data": "2026-12-16",
@@ -163,7 +164,7 @@
       "slug": "numeros-prazo",
       "pasta": "2026-12-16-numeros-prazo",
       "formato": "imagem",
-      "status": "planejado"
+      "status": "aprovado"
     },
     {
       "data": "2026-12-17",
@@ -173,7 +174,7 @@
       "slug": "depoimento",
       "pasta": "2026-12-17-depoimento",
       "formato": "imagem",
-      "status": "planejado"
+      "status": "aprovado"
     },
     {
       "data": "2026-12-18",
@@ -183,7 +184,7 @@
       "slug": "ano-2026",
       "pasta": "2026-12-18-ano-2026",
       "formato": "imagem",
-      "status": "planejado"
+      "status": "aprovado"
     },
     {
       "data": "2026-12-19",
@@ -193,7 +194,7 @@
       "slug": "site-nao-e-cartao",
       "pasta": "2026-12-19-site-nao-e-cartao",
       "formato": "imagem",
-      "status": "planejado"
+      "status": "aprovado"
     },
     {
       "data": "2026-12-20",
@@ -203,7 +204,7 @@
       "slug": "checklist-natal",
       "pasta": "2026-12-20-checklist-natal",
       "formato": "carrossel",
-      "status": "planejado"
+      "status": "aprovado"
     },
     {
       "data": "2026-12-21",
@@ -213,7 +214,7 @@
       "slug": "google-ultima-semana",
       "pasta": "2026-12-21-google-ultima-semana",
       "formato": "carrossel",
-      "status": "planejado"
+      "status": "aprovado"
     },
     {
       "data": "2026-12-22",
@@ -223,7 +224,7 @@
       "slug": "horario-festas",
       "pasta": "2026-12-22-horario-festas",
       "formato": "carrossel",
-      "status": "planejado"
+      "status": "aprovado"
     },
     {
       "data": "2026-12-23",
@@ -233,7 +234,7 @@
       "slug": "ferias-do-dono",
       "pasta": "2026-12-23-ferias-do-dono",
       "formato": "carrossel",
-      "status": "planejado"
+      "status": "aprovado"
     },
     {
       "data": "2026-12-24",
@@ -254,7 +255,7 @@
       "slug": "feliz-natal",
       "pasta": "2026-12-25-feliz-natal",
       "formato": "imagem",
-      "status": "planejado"
+      "status": "aprovado"
     },
     {
       "data": "2026-12-26",
@@ -264,7 +265,7 @@
       "slug": "quem-some",
       "pasta": "2026-12-26-quem-some",
       "formato": "imagem",
-      "status": "planejado"
+      "status": "aprovado"
     },
     {
       "data": "2026-12-27",
@@ -274,7 +275,7 @@
       "slug": "balanco-2026",
       "pasta": "2026-12-27-balanco-2026",
       "formato": "carrossel",
-      "status": "planejado"
+      "status": "aprovado"
     },
     {
       "data": "2026-12-28",
@@ -284,7 +285,7 @@
       "slug": "site-ano-novo",
       "pasta": "2026-12-28-site-ano-novo",
       "formato": "imagem",
-      "status": "planejado"
+      "status": "aprovado"
     },
     {
       "data": "2026-12-29",
@@ -294,7 +295,7 @@
       "slug": "planejar-janeiro",
       "pasta": "2026-12-29-planejar-janeiro",
       "formato": "carrossel",
-      "status": "planejado"
+      "status": "aprovado"
     },
     {
       "data": "2026-12-30",
@@ -304,7 +305,7 @@
       "slug": "metas-2027",
       "pasta": "2026-12-30-metas-2027",
       "formato": "carrossel",
-      "status": "planejado"
+      "status": "aprovado"
     },
     {
       "data": "2026-12-31",
@@ -314,7 +315,7 @@
       "slug": "retrospectiva",
       "pasta": "2026-12-31-retrospectiva",
       "formato": "imagem",
-      "status": "planejado"
+      "status": "aprovado"
     }
   ]
 }
