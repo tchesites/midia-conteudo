@@ -8,8 +8,9 @@ const cal = lerCalendario('calendario/2026-12.json');
 test('lê 31 linhas e nenhuma data duplicada', () => {
   assert.equal(cal.posts.length, 31);
   assert.equal(new Set(cal.posts.map((p) => p.data)).size, 31);
-  assert.equal(cal.horarioPadrao, '08:00');
+  assert.equal(cal.horarioPadrao, '09:00');
   assert.equal(cal.fuso, 'America/Sao_Paulo');
+  assert.equal(cal.posts.find((p) => p.data === '2026-12-14').horario, '17:30');
 });
 
 test('calendario valido nao devolve erro', () => {
@@ -50,7 +51,7 @@ test('dia sem post aprovado nao publica', () => {
   planejado.posts.find((p) => p.data === '2026-12-01').status = 'planejado';
   const r = selecionarPost(planejado, {
     data: '2026-12-01',
-    agora: new Date('2026-12-01T11:00:00Z'),
+    agora: new Date('2026-12-01T12:00:00Z'),
   });
   assert.equal(r.acao, 'alertar');
   assert.match(r.motivo, /planejado/);
@@ -62,19 +63,19 @@ test('aprovado publica no horario e 30 min atrasado, alerta apos 60', () => {
 
   const noHorario = selecionarPost(aprovado, {
     data: '2026-12-01',
-    agora: new Date('2026-12-01T11:00:00Z'),
+    agora: new Date('2026-12-01T12:00:00Z'),
   });
   assert.equal(noHorario.acao, 'publicar');
 
   const atrasado30 = selecionarPost(aprovado, {
     data: '2026-12-01',
-    agora: new Date('2026-12-01T11:30:00Z'),
+    agora: new Date('2026-12-01T12:30:00Z'),
   });
   assert.equal(atrasado30.acao, 'publicar');
 
   const atrasado61 = selecionarPost(aprovado, {
     data: '2026-12-01',
-    agora: new Date('2026-12-01T12:01:00Z'),
+    agora: new Date('2026-12-01T13:01:00Z'),
   });
   assert.equal(atrasado61.acao, 'alertar');
   assert.match(atrasado61.motivo, /atraso/);
@@ -85,15 +86,48 @@ test('nao publica antes do horario mesmo em execucao manual', () => {
   aprovado.posts[0].status = 'aprovado';
   const r = selecionarPost(aprovado, {
     data: '2026-12-01',
-    agora: new Date('2026-12-01T10:59:00Z'),
+    agora: new Date('2026-12-01T11:59:00Z'),
   });
   assert.equal(r.acao, 'aguardar');
+});
+
+test('post com horario proprio usa esse horario', () => {
+  const comHorario = structuredClone(cal);
+  const post = comHorario.posts.find((p) => p.data === '2026-12-14');
+  post.status = 'aprovado';
+  post.horario = '17:30';
+
+  const antes = selecionarPost(comHorario, {
+    data: '2026-12-14',
+    agora: new Date('2026-12-14T20:29:00Z'),
+  });
+  assert.equal(antes.acao, 'aguardar');
+
+  const naHora = selecionarPost(comHorario, {
+    data: '2026-12-14',
+    agora: new Date('2026-12-14T20:30:00Z'),
+  });
+  assert.equal(naHora.acao, 'publicar');
+
+  const atrasado61 = selecionarPost(comHorario, {
+    data: '2026-12-14',
+    agora: new Date('2026-12-14T21:31:00Z'),
+  });
+  assert.equal(atrasado61.acao, 'alertar');
+  assert.match(atrasado61.motivo, /atraso/);
+});
+
+test('horario proprio invalido e recusado na validacao', () => {
+  const comHorario = structuredClone(cal);
+  comHorario.posts.find((p) => p.data === '2026-12-14').horario = '25:99';
+  const erros = validarCalendario(comHorario).join(' | ');
+  assert.match(erros, /horário inválido/i);
 });
 
 test('alerta quando a linha do dia ainda nao foi aprovada', () => {
   const r = selecionarPost(cal, {
     data: '2026-12-04',
-    agora: new Date('2026-12-04T11:00:00Z'),
+    agora: new Date('2026-12-04T12:00:00Z'),
   });
   assert.equal(r.acao, 'alertar');
   assert.match(r.motivo, /status aprovado/i);

@@ -20,10 +20,15 @@ Token, credencial e dado de cliente. O token fica em GitHub Secrets
 
 ## Como publica
 
-O workflow `.github/workflows/publicar.yml` roda todo dia às 11:00 UTC (08:00 de
-Brasília), lê a linha do dia no calendário e publica se `status` for `aprovado`.
-Depois grava o resultado em `estado/publicados.json`, atualiza a linha do
-calendário para `publicado` com o ID e horário, e commita os dois arquivos.
+O workflow `.github/workflows/publicar.yml` roda todo dia às 12:00 UTC (09:00 de
+Brasília), com segunda tentativa às 12:30 UTC, lê a linha do dia no calendário e
+publica se `status` for `aprovado`. Depois grava o resultado em
+`estado/publicados.json`, atualiza a linha do calendário para `publicado` com o
+ID e horário, e commita os dois arquivos.
+
+O horário de cada post é `post.horario` (HH:MM, no fuso de São Paulo) quando
+presente; sem ele, vale `horario_padrao` do calendário. Para um post fora do
+horário padrão, agende também um cron para o horário correspondente em UTC.
 
 - `status: "pulado"` encerra sem alerta.
 - Execução manual antes do horário não publica.

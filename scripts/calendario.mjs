@@ -4,6 +4,7 @@ import fs from 'node:fs';
 export const STATUS_VALIDOS = ['pulado', 'planejado', 'rascunho', 'aprovado', 'publicado', 'falhou'];
 export const FORMATOS_VALIDOS = ['imagem', 'carrossel'];
 export const TOLERANCIA_PADRAO_MIN = 60;
+const HORARIO_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 export function lerCalendario(caminho) {
   let bruto;
@@ -39,6 +40,9 @@ export function validarCalendario(cal) {
       if (!p.pasta) erros.push(`${id}: pasta ausente`);
       if (!p.slug) erros.push(`${id}: slug ausente`);
     }
+    if (p.horario != null && !HORARIO_RE.test(p.horario)) {
+      erros.push(`${id}: horário inválido (${p.horario})`);
+    }
   }
   if (!cal.horarioPadrao) erros.push('calendário sem horario_padrao');
   return erros;
@@ -62,11 +66,12 @@ export function selecionarPost(cal, { data, agora, toleranciaMin = TOLERANCIA_PA
     return { acao: 'ignorar', motivo: 'já marcado como publicado no calendário', post };
   }
 
-  const agendado = instanteAgendado(post.data, cal.horarioPadrao ?? '08:00');
+  const horario = post.horario ?? cal.horarioPadrao ?? '08:00';
+  const agendado = instanteAgendado(post.data, horario);
   const atrasoMin = Math.round((agora.getTime() - agendado.getTime()) / 60000);
 
   if (atrasoMin < 0) {
-    return { acao: 'aguardar', motivo: `horário ainda não chegou (${cal.horarioPadrao ?? '08:00'})`, post };
+    return { acao: 'aguardar', motivo: `horário ainda não chegou (${horario})`, post };
   }
 
   if (atrasoMin > toleranciaMin) {
