@@ -161,6 +161,17 @@
       "publicadoEm": "2026-12-15T16:15:35.526Z"
     },
     {
+      "data": "2026-12-15",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "O trabalho silencioso que ninguem ve",
+      "slug": "trabalho-silencioso",
+      "pasta": "2026-12-15-trabalho-silencioso",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "post extra do dia; imagens geradas no Flow; publicar manualmente"
+    },
+    {
       "data": "2026-12-16",
       "tipo": "numero",
       "tema": "dark",
