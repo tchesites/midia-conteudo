@@ -168,8 +168,10 @@
       "slug": "trabalho-silencioso",
       "pasta": "2026-12-15-trabalho-silencioso",
       "formato": "carrossel",
-      "status": "aprovado",
-      "observacao": "post extra do dia; imagens geradas no Flow; publicar manualmente"
+      "status": "publicado",
+      "observacao": "post extra do dia; imagens geradas no Flow; publicar manualmente",
+      "mediaId": "17888077881528601",
+      "publicadoEm": "2026-12-15T16:39:31.531Z"
     },
     {
       "data": "2026-12-16",
