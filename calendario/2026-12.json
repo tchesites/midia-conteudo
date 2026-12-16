@@ -181,7 +181,9 @@
       "slug": "numeros-prazo",
       "pasta": "2026-12-16-numeros-prazo",
       "formato": "imagem",
-      "status": "aprovado"
+      "status": "publicado",
+      "mediaId": "18450200710181455",
+      "publicadoEm": "2026-12-16T12:36:44.783Z"
     },
     {
       "data": "2026-12-17",
