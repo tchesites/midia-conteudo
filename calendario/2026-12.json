@@ -197,7 +197,9 @@
       "slug": "depoimento",
       "pasta": "2026-12-17-depoimento",
       "formato": "imagem",
-      "status": "aprovado"
+      "status": "publicado",
+      "mediaId": "18027181556929077",
+      "publicadoEm": "2026-12-17T16:53:52.240Z"
     },
     {
       "data": "2026-12-18",
