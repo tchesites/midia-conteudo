@@ -5,10 +5,10 @@ import { lerCalendario, validarCalendario, selecionarPost } from '../scripts/cal
 
 const cal = lerCalendario('calendario/2026-12.json');
 
-test('lê 32 linhas, 31 datas e nenhuma pasta duplicada', () => {
-  assert.equal(cal.posts.length, 32);
+test('lê 33 linhas, 31 datas e nenhuma pasta duplicada', () => {
+  assert.equal(cal.posts.length, 33);
   assert.equal(new Set(cal.posts.map((p) => p.data)).size, 31);
-  assert.equal(new Set(cal.posts.map((p) => p.pasta)).size, 32);
+  assert.equal(new Set(cal.posts.map((p) => p.pasta)).size, 33);
   assert.equal(cal.horarioPadrao, '09:00');
   assert.equal(cal.fuso, 'America/Sao_Paulo');
   assert.equal(cal.posts.find((p) => p.data === '2026-12-14').horario, '17:30');

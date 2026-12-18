@@ -202,6 +202,17 @@
       "publicadoEm": "2026-12-17T16:53:52.240Z"
     },
     {
+      "data": "2026-12-17",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Um lancamento que continua vivo",
+      "slug": "mare-alta",
+      "pasta": "2026-12-17-mare-alta",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "post extra do dia; serie modelos; publicar manualmente"
+    },
+    {
       "data": "2026-12-18",
       "tipo": "declaracao",
       "tema": "dark",
