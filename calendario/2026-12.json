@@ -234,8 +234,10 @@
       "slug": "nexo-tech",
       "pasta": "2026-12-18-nexo-tech",
       "formato": "carrossel",
-      "status": "aprovado",
-      "observacao": "post extra do dia; serie modelos; publicar manualmente"
+      "status": "publicado",
+      "observacao": "post extra do dia; serie modelos; publicar manualmente",
+      "mediaId": "18083234675418605",
+      "publicadoEm": "2026-12-18T17:26:09.100Z"
     },
     {
       "data": "2026-12-19",
