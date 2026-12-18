@@ -227,6 +227,17 @@
       "publicadoEm": "2026-12-18T17:10:48.971Z"
     },
     {
+      "data": "2026-12-18",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "A ficha organiza o pedido antes do direct",
+      "slug": "nexo-tech",
+      "pasta": "2026-12-18-nexo-tech",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "post extra do dia; serie modelos; publicar manualmente"
+    },
+    {
       "data": "2026-12-19",
       "tipo": "citacao",
       "tema": "light",
