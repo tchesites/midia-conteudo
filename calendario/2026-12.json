@@ -271,8 +271,10 @@
       "slug": "studio-amora",
       "pasta": "2026-12-20-studio-amora",
       "formato": "carrossel",
-      "status": "aprovado",
-      "observacao": "post extra do dia; serie modelos; publicar manualmente"
+      "status": "publicado",
+      "observacao": "post extra do dia; serie modelos; publicar manualmente",
+      "mediaId": "17982973266158773",
+      "publicadoEm": "2026-12-20T19:50:24.090Z"
     },
     {
       "data": "2026-12-21",
