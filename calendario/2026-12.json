@@ -264,6 +264,17 @@
       "publicadoEm": "2026-12-20T19:18:56.797Z"
     },
     {
+      "data": "2026-12-20",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Bio que vende, nao so reune links",
+      "slug": "studio-amora",
+      "pasta": "2026-12-20-studio-amora",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "post extra do dia; serie modelos; publicar manualmente"
+    },
+    {
       "data": "2026-12-21",
       "tipo": "passos",
       "tema": "dark",
