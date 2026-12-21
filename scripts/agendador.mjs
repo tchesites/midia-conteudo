@@ -104,11 +104,15 @@ export async function enviarPendentes({
         const metaPath = path.join(repoDir, 'posts', `${post.pasta}.json`);
         const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
         const slides = meta.slides ?? [];
-        if (!meta.legenda || !meta.legenda.trim()) throw new Error('legenda vazia');
-        if (meta.legenda.length > LIMITE_LEGENDA) {
-          throw new Error(`legenda com ${meta.legenda.length} caracteres (limite ${LIMITE_LEGENDA})`);
+        const tipo = post.formato === 'carrossel' ? 'carrossel' : post.formato === 'story' ? 'story' : 'imagem';
+        const legenda = meta.legenda ?? '';
+        // Story não tem legenda no feed; carrossel e imagem precisam de uma.
+        if (tipo !== 'story') {
+          if (!legenda.trim()) throw new Error('legenda vazia');
+          if (legenda.length > LIMITE_LEGENDA) {
+            throw new Error(`legenda com ${legenda.length} caracteres (limite ${LIMITE_LEGENDA})`);
+          }
         }
-        const tipo = post.formato === 'carrossel' ? 'carrossel' : 'imagem';
         if (tipo === 'carrossel' && (slides.length < 2 || slides.length > 10)) {
           throw new Error(`carrossel precisa de 2 a 10 slides (tem ${slides.length})`);
         }
@@ -144,7 +148,7 @@ export async function enviarPendentes({
         const trabalho = await pedirJson(fetchImpl, `${base}/trabalhos`, {
           method: 'POST',
           headers: cabecalhos(workerKey, { 'Content-Type': 'application/json' }),
-          body: JSON.stringify({ tipo, midias, legenda: meta.legenda, quando, rotulo: post.pasta }),
+          body: JSON.stringify({ tipo, midias, legenda, quando, rotulo: post.pasta }),
         });
         porRotulo.set(post.pasta, trabalho);
         resultado.enviados.push({

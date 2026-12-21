@@ -8,7 +8,7 @@ export const LARGURA = 1080;
 export const ALTURA = 1350;
 export const LIMITE_BYTES = 8 * 1024 * 1024;
 
-export function lerLegendas(md, { esperados } = {}) {
+export function lerLegendas(md, { esperados, formato } = {}) {
   const alts = [];
   const regexAlt = /^-\s*Slide\s+(\d+)\s*:\s*"?([\s\S]*?)"?\s*$/gim;
   let m;
@@ -19,7 +19,8 @@ export function lerLegendas(md, { esperados } = {}) {
   const entre = md.split(/^##\s+Legenda\s*$/im)[1] ?? '';
   const legenda = entre.split(/^##\s+/m)[0].trim();
 
-  if (!legenda) throw new Error('legendas.md sem a seção "## Legenda"');
+  // Story não tem legenda no feed; os demais formatos precisam de uma.
+  if (!legenda && formato !== 'story') throw new Error('legendas.md sem a seção "## Legenda"');
   if (esperados) {
     for (let i = 0; i < esperados; i++) {
       if (!alts[i]) throw new Error(`legendas.md sem alt para o Slide ${i + 1}`);
@@ -28,10 +29,10 @@ export function lerLegendas(md, { esperados } = {}) {
   return { legenda, alts: alts.map((a) => a ?? null) };
 }
 
-export async function converterParaJpeg({ entrada, saida }) {
+export async function converterParaJpeg({ entrada, saida, largura = LARGURA, altura = ALTURA }) {
   fs.mkdirSync(path.dirname(saida), { recursive: true });
   const info = await sharp(entrada)
-    .resize(LARGURA, ALTURA, { fit: 'cover', position: 'centre' })
+    .resize(largura, altura, { fit: 'cover', position: 'centre' })
     .jpeg({ quality: 90, mozjpeg: true })
     .toFile(saida);
 
@@ -50,11 +51,14 @@ export async function prepararPost({ repoDir, pastaOrigem, pasta, formato }) {
   if (!pngs.length) throw new Error(`nenhum PNG em ${pastaOrigem}`);
 
   const md = fs.readFileSync(path.join(pastaOrigem, 'legendas.md'), 'utf8');
-  const { legenda, alts } = lerLegendas(md, { esperados: pngs.length });
+  const { legenda, alts } = lerLegendas(md, { esperados: pngs.length, formato });
 
   const destino = path.join(repoDir, 'midia', pasta);
   fs.rmSync(destino, { recursive: true, force: true });
   fs.mkdirSync(destino, { recursive: true });
+
+  // Story é 9:16 (1080×1920); feed e carrossel são 4:5 (1080×1350).
+  const [largura, altura] = formato === 'story' ? [LARGURA, 1920] : [LARGURA, ALTURA];
 
   const slides = [];
   for (const [i, png] of pngs.entries()) {
@@ -62,6 +66,8 @@ export async function prepararPost({ repoDir, pastaOrigem, pasta, formato }) {
     await converterParaJpeg({
       entrada: path.join(pastaOrigem, png),
       saida: path.join(destino, nome),
+      largura,
+      altura,
     });
     slides.push({ arquivo: nome, alt: alts[i] });
   }

@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 
 export const STATUS_VALIDOS = ['pulado', 'planejado', 'rascunho', 'aprovado', 'publicado', 'falhou'];
-export const FORMATOS_VALIDOS = ['imagem', 'carrossel'];
+export const FORMATOS_VALIDOS = ['imagem', 'carrossel', 'story'];
 export const TOLERANCIA_PADRAO_MIN = 60;
 const HORARIO_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 
