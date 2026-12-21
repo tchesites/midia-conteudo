@@ -1,0 +1,83 @@
+name: agendar
+
+# O relógio de verdade fica no Worker da Cloudflare (pasta agendador/): cron a
+# cada minuto, mídias no R2, publicação pela Graph API. Este workflow só:
+#  - em push (calendário/posts/mídia): envia ao Worker os posts aprovados de
+#    hoje em diante que ainda não estão na agenda;
+#  - em disparo manual: sincroniza calendário/ + estado/ com o que o Worker
+#    publicou ou onde falhou (e commita de volta).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'calendario/**'
+      - 'posts/**'
+      - 'midia/**'
+      - 'scripts/agendador.mjs'
+      - 'scripts/calendario.mjs'
+      - 'scripts/estado.mjs'
+      - '.github/workflows/agendar.yml'
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: 'Ação: enviar (aprovados de hoje em diante) ou sincronizar (estado do Worker)'
+        required: false
+        default: 'enviar'
+        type: choice
+        options:
+          - enviar
+          - sincronizar
+      dry_run:
+        description: 'Ensaio (só no enviar): mostra o que enviaria, sem chamar o Worker'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agendar
+  cancel-in-progress: false
+
+jobs:
+  agendar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+
+      - name: enviar ou sincronizar
+        run: |
+          if [[ "$ACAO" == "sincronizar" ]]; then
+            node scripts/agendador.mjs sincronizar
+          else
+            args=(enviar)
+            if [[ "$DRY_RUN" == "true" ]]; then args+=(--dry-run); fi
+            node scripts/agendador.mjs "${args[@]}"
+          fi
+        env:
+          ACAO: ${{ inputs.acao || 'enviar' }}
+          DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
+          WORKER_URL: ${{ secrets.WORKER_URL }}
+          WORKER_API_KEY: ${{ secrets.WORKER_API_KEY }}
+
+      - name: registrar estado e calendário
+        if: always()
+        run: |
+          if ! git diff --quiet -- estado/ calendario/; then
+            git config user.name "midia-bot"
+            git config user.email "bot@tchesites.com.br"
+            git add estado/ calendario/
+            git commit -m "chore: estado do agendador $(date -u +%F)"
+            git pull --rebase --autostash origin main
+            git push
+          fi

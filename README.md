@@ -1,7 +1,8 @@
 # midia-conteudo
 
-Repositório de publicação do feed do **@tchesites**. Público de propósito: a API
-do Instagram baixa as artes de uma URL pública.
+Repositório de publicação do feed do **@tchesites**. Público de propósito: as
+mídias são baixadas de uma URL pública (pelo Worker/R2 ou pelo
+raw.githubusercontent.com no modo manual).
 
 ## O que mora aqui
 
@@ -11,61 +12,68 @@ do Instagram baixa as artes de uma URL pública.
 | `midia/` | as artes já convertidas para JPEG 1080×1350 |
 | `posts/` | metadados de cada post: legenda e alt text por slide |
 | `estado/` | `publicados.json`, o registro do que já saiu (deduplicação) |
-| `scripts/` | o publicador |
+| `scripts/` | `preparar.mjs`, `publicar.mjs` (manual) e `agendador.mjs` (ponte com o Worker) |
+| `agendador/` | Worker da Cloudflare + R2 que agenda e publica (cron a cada minuto) |
 
 ## O que **não** mora aqui
 
 Token, credencial e dado de cliente. O token fica em GitHub Secrets
-(`IG_ACCESS_TOKEN`, `IG_USER_ID`). Nada de conteúdo de proposta ou financeiro.
+(`IG_ACCESS_TOKEN`, `IG_USER_ID`, `WORKER_URL`, `WORKER_API_KEY`) e em segredos
+da Cloudflare (`API_KEY`, `META_TOKEN`). Nada de conteúdo de proposta ou financeiro.
 
 ## Operação (lembrete rápido)
 
-- **Agendador:** GitHub Actions — roda na nuvem; **não precisa do computador ligado**.
-- **Painel:** https://github.com/tchesites/midia-conteudo/actions
-- **Rotina:** todo dia às **09:00 de Brasília** (12:00 UTC, com segunda tentativa
-  às 12:30 UTC). Publica a primeira linha da data no calendário.
+- **Agendamento:** Worker `tchesites-instagram-agendador` na Cloudflare, com cron
+  **a cada minuto** (`agendador/README.md`). Ele guarda as mídias no R2, publica
+  o que vence e apaga as mídias depois. **Não precisa do computador ligado.**
+- **Por que não é mais o `schedule` do GitHub:** o cron do GitHub Actions
+  entregava os runs com 4–5 h de atraso (ou não entregava), estourando a
+  tolerância de 60 min. O `schedule` foi removido do `publicar.yml`.
 - **Conta:** @tchesites (`IG_USER_ID` = `17841408527145326`).
-- **Secrets já configurados no repo:** `IG_ACCESS_TOKEN` e `IG_USER_ID` (nunca
-  versionar os valores). O token atual foi gerado no painel da Meta, em
-  **Tchê Sites Publicação → API do Instagram (login unificado) → Gerar token**.
-- **API:** `graph.facebook.com`; as mídias públicas são servidas via
-  `raw.githubusercontent.com/tchesites/midia-conteudo/main/midia`.
-- **Posts extras ou publicação agora:** `workflow_dispatch` com `pasta` +
-  `agora=true`, ou `node scripts/publicar.mjs --pasta <pasta> --agora`.
+- **Enviar os aprovados ao Worker:** o workflow `agendar.yml` roda em todo push
+  que mexe em `calendario/`, `posts/` ou `midia/` e chama
+  `node scripts/agendador.mjs enviar`. Para rodar na mão: `npm run agendador -- enviar`.
+- **Espelhar o resultado:** `node scripts/agendador.mjs sincronizar` (ou Actions →
+  agendar → Run workflow → `sincronizar`) atualiza `calendario/` e `estado/` com
+  `publicado`/`falhou`, `mediaId`, `publicadoEm` e `permalink`, e commita.
+- **Painel:** https://github.com/tchesites/midia-conteudo/actions
+- **Publicação manual/emergência:** workflow `publicar.yml` com `pasta` e `agora=true`
+  (ou `node scripts/publicar.mjs --pasta <pasta> --agora`). Usa `IG_ACCESS_TOKEN`
+  e a URL do raw.githubusercontent.com; a deduplicação por estado/conta evita
+  post duplicado.
 
 ## Como publica
 
-O workflow `.github/workflows/publicar.yml` roda todo dia às 12:00 UTC (09:00 de
-Brasília), com segunda tentativa às 12:30 UTC, lê a **primeira** linha da data no
-calendário e publica se `status` for `aprovado`. Depois grava o resultado em
-`estado/publicados.json` (chave = pasta do post), atualiza a linha do calendário
-para `publicado` com o ID e horário, e commita os dois arquivos.
+**Agendado (padrão):** `agendar.yml` envia ao Worker os posts com
+`status: "aprovado"` e data de hoje em diante (um trabalho por `pasta`, com
+`rotulo = pasta`; reenviar é seguro, o que já está no Worker é pulado). No
+horário (`post.horario` ou `horario_padrao`, no fuso de São Paulo), o cron do
+Worker cria os containers, espera a Meta processar, publica e apaga as mídias
+do R2. Se a Meta demorar, ele retoma no minuto seguinte.
 
-O horário de cada post é `post.horario` (HH:MM, no fuso de São Paulo) quando
-presente; sem ele, vale `horario_padrao` do calendário.
+**Manual:** `publicar.mjs` lê a **primeira** linha da data no calendário e
+publica se `status` for `aprovado` (com `agora=true` ignora data/horário).
+Grava `estado/publicados.json` e atualiza a linha do calendário para
+`publicado` com ID e horário.
 
 ### Vários posts no mesmo dia e publicação imediata
 
 O calendário aceita mais de uma linha com a mesma `data`, desde que cada uma
-tenha uma `pasta` diferente. A rotina automática das 09:00 continua publicando
-só a primeira linha da data (o post do dia). Linhas extras, adicionadas depois,
-ficam para publicação manual:
+tenha uma `pasta` diferente. No Worker, **todos** os aprovados do dia entram na
+agenda (cada um no seu horário); no modo manual, o workflow publica só a
+primeira linha da data e as extras precisam de `pasta` + `agora=true`.
 
 1. Gere a mídia e o `posts/<pasta>.json` com `scripts/preparar.mjs`.
-2. Adicione a linha extra no calendário com `data`, `slug`, `pasta`, `formato` e
-   `status: "aprovado"`.
-3. Commit e push.
-4. Em **Actions → publicar → Run workflow**, informe `pasta` e marque `agora`
-   (ou rode `node scripts/publicar.mjs --pasta <pasta> --agora`). Com `agora`, a
-   data e o horário agendados são ignorados e o post sai na hora.
+2. Adicione a linha no calendário com `data`, `slug`, `pasta`, `formato` e
+   `status: "aprovado"` (e `horario`, se quiser outro).
+3. Commit e push: `agendar.yml` envia ao Worker (ou rode `npm run agendador -- enviar`).
+4. Em **Actions → agendar → Run workflow**, `enviar` (ou `sincronizar` depois que sair).
 
-- `status: "pulado"` encerra sem alerta.
-- Execução manual antes do horário não publica, a menos que `agora`/`--agora`
-  seja usado.
-- Atraso acima de 60 minutos ou falta de aprovação não publica e abre uma issue
-  (sem duplicar uma issue já aberta para aquele dia).
-- Arte faltando, slide sem alt ou legenda acima de 2200 caracteres: não publica,
-  abre issue.
+- `status: "pulado"` não é enviado.
+- No modo manual, atraso acima de 60 minutos ou falta de aprovação não publica e
+  abre uma issue (sem duplicar uma issue já aberta para aquele dia).
+- Arte faltando, slide sem alt ou legenda acima de 2200 caracteres: o envio
+  falha para aquela pasta e continua as outras.
 
 ## Desenvolvimento
 
@@ -73,6 +81,11 @@ ficam para publicação manual:
 npm test
 node scripts/publicar.mjs --data 2026-12-15 --dry-run
 node scripts/publicar.mjs --pasta 2026-12-15-slug --agora --dry-run
+node scripts/agendador.mjs enviar --dry-run
+node scripts/agendador.mjs listar
+npm run deploy:agendador
 ```
 
-Nenhum teste toca a rede: a API entra por injeção (`fetchImpl`).
+Nenhum teste toca a rede: a API entra por injeção (`fetchImpl`). O `.env` local
+(com `META_ACCESS_TOKEN`, `IG_USER_ID`, `WORKER_URL`, `WORKER_API_KEY`) não é
+versionado — veja `.env.example`.

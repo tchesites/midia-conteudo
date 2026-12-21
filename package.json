@@ -7,7 +7,9 @@
   "scripts": {
     "test": "node --test",
     "preparar": "node scripts/preparar.mjs",
-    "publicar": "node scripts/publicar.mjs"
+    "publicar": "node scripts/publicar.mjs",
+    "agendador": "node scripts/agendador.mjs",
+    "deploy:agendador": "node agendador/deploy.mjs"
   },
   "devDependencies": {
     "sharp": "^0.35.6"

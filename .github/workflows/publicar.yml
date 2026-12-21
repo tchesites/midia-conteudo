@@ -1,13 +1,10 @@
 name: publicar
 
+# Publicação MANUAL/EMERGÊNCIA. O agendamento diário agora é feito pelo Worker
+# da Cloudflare (pasta agendador/: cron a cada minuto + R2), alimentado pelo
+# workflow agendar.yml. O `schedule` do GitHub Actions era entregue com horas
+# de atraso e foi removido; este workflow ficou só com o disparo manual.
 on:
-  schedule:
-    # 12:00 UTC = 09:00 em São Paulo (o Brasil não tem horário de verão).
-    # O GitHub pode atrasar ou descartar um cron sob carga; o segundo horário
-    # cai aos 30 min de atraso e ainda publica (tolerância de 60). Se os dois
-    # dispararem, a deduplicação por estado impede post duplicado.
-    - cron: '0 12 * * *'
-    - cron: '30 12 * * *'
   workflow_dispatch:
     inputs:
       data:

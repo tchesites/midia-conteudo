@@ -1,0 +1,17 @@
+name = "tchesites-instagram-agendador"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+# Roda a cada minuto e publica o que venceu
+[triggers]
+crons = ["* * * * *"]
+
+[[r2_buckets]]
+binding = "MIDIA"
+bucket_name = "tchesites-instagram-midia"
+
+[vars]
+GRAPH_VERSION = "v23.0"
+
+# Segredos (não ficam aqui): API_KEY, META_TOKEN
+# Variável definida no deploy: IG_USER_ID
