@@ -1,0 +1,27 @@
+{
+  "data": "2027-01-07",
+  "formato": "carrossel",
+  "legenda": "Catálogo bom é o que o cliente consegue navegar e o dono consegue atualizar sem depender de programador.\n\nA Terra Viva Agropecuária é um modelo demonstrativo de catálogo com painel. Na frente, busca sem acento, filtro por categoria, ordenação por preço ou nome e pedido pelo WhatsApp com o nome do produto na mensagem. Por dentro, um painel em /admin para login, cadastro, edição, foto e disponibilidade.\n\nO catálogo é renderizado no build e hidratado com os dados atuais do Supabase: abre rápido e continua editável. Sem Supabase configurado, entra o modo demonstração local.\n\nMarca, produtos, fotos e dados são fictícios; a estrutura é real e pode ser adaptada pro teu negócio. Quer um catálogo assim? Manda um oi no direct.\n\n#TcheSites #ModeloDeSite #CatalogoComPainel #Agropecuaria #Supabase #PequenosNegocios #RS",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '01 / 05'. Eyebrow 'Modelo demonstrativo · Catálogo com painel', título 'Preço e foto mudam sem deploy.' e o nome 'Terra Viva Agropecuária' com 'Agropecuária'. Abaixo, uma janela de navegador com o endereço modelos.tchesites.com.br/terra-viva-agro/ mostra o preview do site Terra Viva Agropecuária em um computador. Rodapé com 'Tchê, teu negócio no digital.' e '@tchesites'."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '02 / 05'. Eyebrow 'O modelo por dentro', título 'Uma agropecuária que atualiza o catálogo sem mexer no site.' e o texto 'A Terra Viva Agropecuária é um modelo demonstrativo de catálogo com painel. O cliente busca, filtra por categoria, ordena por preço e pede pelo WhatsApp; do outro lado, o dono atualiza produtos, fotos e disponibilidade pelo navegador.'. Na base, três fichas: Tipo Catálogo com painel; Formato Catálogo + admin; Conversão Pedido no WhatsApp."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '03 / 05'. Eyebrow 'Pontos fortes', título 'O que faz esse catálogo trabalhar sozinho.' e três cartões numerados: 01 Busca e filtros de loja — Busca sem acento, filtro por categoria, ordenação por preço ou nome e contagem de resultados.; 02 Pedido por produto — Cada link de WhatsApp já sai com o nome do produto na mensagem, reduzindo o vai e volta.; 03 Painel sem programador — Login, cadastro, edição, exclusão, troca de foto e disponibilidade num painel simples.."
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Arte em fundo amarelo com a logo Tchê Sites e '04 / 05'. Eyebrow 'Detalhe de autoridade', título 'Catálogo estático por fora, editável por dentro.' e o texto 'O catálogo é renderizado no build e hidratado com os dados atuais do Supabase: a primeira pintura já mostra os produtos, bom para conexão lenta, e o painel em /admin permite mudar preço, foto e disponibilidade sem novo deploy. Se o Supabase não estiver configurado, o site cai em modo demonstração local com login de teste.'. Abaixo, um cartão creme 'Como funciona na prática' com as etiquetas: Astro + Supabase; Painel /admin; Modo demo local."
+    },
+    {
+      "arquivo": "05.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '05 / 05'. Eyebrow 'Tchê Sites · Série modelos', título 'Esse modelo pode ser o teu ponto de partida.' e o texto 'Terra Viva Agropecuária é um projeto demonstrativo: marca, dados e fotos são fictícios. A estrutura é real e pode virar a base do teu site.' Etiquetas: Marca fictícia; Dados fictícios; Estrutura real. Botão amarelo 'Manda um oi no direct'."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "data": "2027-01-22",
+  "formato": "carrossel",
+  "legenda": "Cardápio de lanchonete não precisa de foto pra dar fome. Precisa ser fácil de pedir.\n\nO Xis da Nona é um modelo demonstrativo de site para lanchonete de xis e tele-entrega. O cardápio em abas (xis, porções e bebidas) mostra preço e descrição de cada item, e o toque no item já abre o WhatsApp com o pedido escrito. O status de aberto ou fechado é calculado na hora, no fuso de São Paulo, e destaca o dia de hoje na tabela de horários.\n\nO site é todo tipográfico, com selo em SVG e papel kraft no cardápio — sem fotos, sem app e sem cadastro.\n\nMarca, cardápio, preços e depoimentos são fictícios; a estrutura é real e pode ser adaptada pro teu negócio. Quer um site assim? Manda um oi no direct.\n\n#TcheSites #ModeloDeSite #SiteParaLanchonete #XisDaNona #CaxiasDoSul #Delivery #PequenosNegocios #RS",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '01 / 05'. Eyebrow 'Modelo demonstrativo · Site institucional', título 'Escolhe o xis e a mensagem já vai pronta pro zap.' e o nome 'Xis da Nona' com 'Lanchonete de xis · Tele-entrega'. Abaixo, uma janela de navegador com o endereço modelos.tchesites.com.br/xis-da-nona/ mostra o preview do site Xis da Nona em um computador. Rodapé com 'Tchê, teu negócio no digital.' e '@tchesites'."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '02 / 05'. Eyebrow 'O modelo por dentro', título 'Uma lanchonete de bairro em que o cardápio vira pedido.' e o texto 'O Xis da Nona é um modelo demonstrativo de site para lanchonete de xis e tele-entrega. O cardápio em abas — xis, porções e bebidas — traz preço e descrição em cada item, e o toque já abre o WhatsApp com o pedido escrito. Status de aberto ou fechado, horários e entrega completam a página.'. Na base, três fichas: Tipo Site institucional; Formato Página única; Conversão Pedido no WhatsApp."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '03 / 05'. Eyebrow 'Pontos fortes', título 'O que faz essa lanchonete vender sem app nem cadastro.' e três cartões numerados: 01 Cardápio em abas — Xis, porções e bebidas separados por categoria, com preço, descrição e o combo da casa em destaque.; 02 Pedido já escrito — Cada item abre o WhatsApp com a mensagem montada, com nome do xis, preço e o demo identificado.; 03 Status ao vivo — Aberto ou fechado é calculado no navegador, e a linha do dia atual fica destacada na tabela de horários."
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Arte em fundo amarelo com a logo Tchê Sites e '04 / 05'. Eyebrow 'Detalhe de autoridade', título 'Aberto ou fechado? O site calcula na hora.' e o texto 'O visual dispensa fotos: selo redondo em SVG, papel kraft no cardápio e tipos que lembram placa de chapa. O detalhe bom está no relógio. O status de aberto ou fechado é calculado no navegador pelo fuso de São Paulo, no horário de 18h30 às 1h, e a linha do dia atual fica destacada na tabela.'. Abaixo, um cartão creme 'Como funciona na prática' com as etiquetas: Aberto/fechado calculado; Fuso de São Paulo; Zero fotos, só tipografia."
+    },
+    {
+      "arquivo": "05.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '05 / 05'. Eyebrow 'Tchê Sites · Série modelos', título 'Esse modelo pode ser o teu ponto de partida.' e o texto 'Xis da Nona é um projeto demonstrativo: marca, dados e fotos são fictícios. A estrutura é real e pode virar a base do teu site.' Etiquetas: Marca fictícia; Dados fictícios; Estrutura real. Botão amarelo 'Manda um oi no direct'."
+    }
+  ]
+}

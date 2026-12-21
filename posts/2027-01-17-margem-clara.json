@@ -1,0 +1,27 @@
+{
+  "data": "2027-01-17",
+  "formato": "carrossel",
+  "legenda": "Markup de 60% não é margem de 60%. Quem já precificou no achismo conhece o furo dessa conta.\n\nA Margem Clara é um modelo demonstrativo de landing page para consultoria de precificação. Duas calculadoras ao vivo fazem a conta enquanto o visitante digita: uma mostra quanto cobrar; a outra testa o preço atual e o desconto máximo antes de zerar.\n\nEntre uma e outra, a página explica preço, markup e margem, mostra o exemplo que engana (markup de 60% vira margem de 37,5%), apresenta a consultora Helena Prado e oferece o Método Preço Firme. O visual de planilha escura, com dourado e números em monoespaçada, mantém o clima de cálculo.\n\nMarca, persona, valores e oferta são fictícios; a estrutura é real e pode ser adaptada pro teu negócio. Quer uma landing page assim? Manda um oi no direct.\n\n#TcheSites #ModeloDeSite #LandingPage #Precificacao #CalculadoraDePreco #PequenosNegocios #RS",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '01 / 05'. Eyebrow 'Modelo demonstrativo · Landing page', título 'O preço certo aparece enquanto você digita.' e o nome 'Margem Clara' com 'Precificação para pequenos negócios'. Abaixo, uma janela de navegador com o endereço modelos.tchesites.com.br/margem-clara/ mostra o preview do site Margem Clara em um computador. Rodapé com 'Tchê, teu negócio no digital.' e '@tchesites'."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '02 / 05'. Eyebrow 'O modelo por dentro', título 'Uma landing page que converte ensinando a precificar.' e o texto 'A Margem Clara é um modelo demonstrativo de landing page para consultoria de precificação. Duas calculadoras ao vivo — preço de venda e margem real — fazem a conta no navegador enquanto o visitante digita, sem cadastro. Depois vêm os três conceitos, a persona e a oferta do método, com CTA no WhatsApp.'. Na base, três fichas: Tipo Landing page; Formato Página única; Conversão Contato no WhatsApp."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '03 / 05'. Eyebrow 'Pontos fortes', título 'O que faz essa calculadora prender mais que uma planilha.' e três cartões numerados: 01 Conta ao vivo, sem botão — O resultado muda a cada dígito: preço, lucro, margem e markup aparecem na hora, sem clicar em “calcular” e sem cadastro.; 02 O exemplo que engana — Custo de R$ 19,90 com markup de 60% vira margem de 37,5%. A página mostra a diferença entre multiplicar e formar preço.; 03 Duas contas na mesma página — A primeira calcula quanto cobrar; a segunda testa o preço atual e mostra o desconto máximo antes de zerar o lucro.."
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Arte em fundo amarelo com a logo Tchê Sites e '04 / 05'. Eyebrow 'Detalhe de autoridade', título 'É divisão, não multiplicação — e roda no navegador.' e o texto 'O preço de venda sai de custo ÷ (1 − despesas − margem), não de um multiplicador; o markup fica ao lado só para comparar. Toda a conta roda no navegador, sem backend, cadastro ou botão de calcular. A malha de planilha ao fundo e os números em monoespaçada tabular dão o clima de planilha viva.'. Abaixo, um cartão creme 'Como funciona na prática' com as etiquetas: Divisor, não multiplicação; 100% no navegador; Números tabulares."
+    },
+    {
+      "arquivo": "05.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '05 / 05'. Eyebrow 'Tchê Sites · Série modelos', título 'Esse modelo pode ser o teu ponto de partida.' e o texto 'Margem Clara é um projeto demonstrativo: marca, dados e fotos são fictícios. A estrutura é real e pode virar a base do teu site.' Etiquetas: Marca fictícia; Dados fictícios; Estrutura real. Botão amarelo 'Manda um oi no direct'."
+    }
+  ]
+}

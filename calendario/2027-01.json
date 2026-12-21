@@ -1,0 +1,261 @@
+{
+  "mes": "2027-01",
+  "fuso": "America/Sao_Paulo",
+  "horario_padrao": "09:00",
+  "legenda": "Calendario de publicacao. status: pulado | planejado | rascunho | aprovado | publicado | falhou. O agendador publica apenas status=aprovado na data e horario indicados, e muda para publicado.",
+  "posts": [
+    {
+      "data": "2027-01-01",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Uma pagina que vende a inscricao antes da largada",
+      "slug": "serra-azul-run",
+      "pasta": "2027-01-01-serra-azul-run",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-02",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Portfolio que mostra a mao, nao so o preco",
+      "slug": "carvao-tattoo",
+      "pasta": "2027-01-02-carvao-tattoo",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-03",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Vitrine com ritmo de loja, nao catalogo parado",
+      "slug": "lume-modas",
+      "pasta": "2027-01-03-lume-modas",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-04",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Uma vitrine que da agua na boca",
+      "slug": "doce-nuvem",
+      "pasta": "2027-01-04-doce-nuvem",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-05",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Catalogo completo, sem backend",
+      "slug": "torra-bairro",
+      "pasta": "2027-01-05-torra-bairro",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-06",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Ouro nao tem preco fixo. A pagina calcula",
+      "slug": "casa-aurea",
+      "pasta": "2027-01-06-casa-aurea",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-07",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Preco e foto mudam sem deploy",
+      "slug": "terra-viva-agro",
+      "pasta": "2027-01-07-terra-viva-agro",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-08",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "A peca escolhida chega no WhatsApp com o tamanho",
+      "slug": "aura-moda",
+      "pasta": "2027-01-08-aura-moda",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-09",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Orcamento sem vai e volta",
+      "slug": "grafica-prisma",
+      "pasta": "2027-01-09-grafica-prisma",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-10",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Cardapio, horario e pedido: o essencial do bairro",
+      "slug": "padaria-da-praca",
+      "pasta": "2027-01-10-padaria-da-praca",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-11",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Transformacao na vitrine, agenda no WhatsApp",
+      "slug": "california",
+      "pasta": "2027-01-11-california",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-12",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "A experiencia da cadeira comeca no site",
+      "slug": "corvo-barbershop",
+      "pasta": "2027-01-12-corvo-barbershop",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-13",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Barbearia de bairro que tambem forma gente",
+      "slug": "barbearia-mandraque",
+      "pasta": "2027-01-13-barbearia-mandraque",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-14",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Quando o clube de assinatura vem antes do corte",
+      "slug": "verdouro-barbearia",
+      "pasta": "2027-01-14-verdouro-barbearia",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-15",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Classico nao se aposenta. O site tambem nao",
+      "slug": "reliquia",
+      "pasta": "2027-01-15-reliquia",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-16",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Da industria ao portao de casa, a mesma precisao",
+      "slug": "bigorna",
+      "pasta": "2027-01-16-bigorna",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-17",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "O preco certo aparece enquanto voce digita",
+      "slug": "margem-clara",
+      "pasta": "2027-01-17-margem-clara",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-18",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Banho e tosa com cheirinho de casa",
+      "slug": "lola-pet",
+      "pasta": "2027-01-18-lola-pet",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-19",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Cuidado que deixa marca em cada detalhe",
+      "slug": "atelie-manaca",
+      "pasta": "2027-01-19-atelie-manaca",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-20",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Uma bio que parece capa de revista",
+      "slug": "fio-de-cacau",
+      "pasta": "2027-01-20-fio-de-cacau",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-21",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "A sala 308 virou vitrine aberta para o Brasil",
+      "slug": "alba-308",
+      "pasta": "2027-01-21-alba-308",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-22",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Escolhe o xis e a mensagem ja vai pronta pro zap",
+      "slug": "xis-da-nona",
+      "pasta": "2027-01-22-xis-da-nona",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    },
+    {
+      "data": "2027-01-23",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "A vitrine da loja ganhou ritmo de revista",
+      "slug": "marfim",
+      "pasta": "2027-01-23-marfim",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "serie modelos"
+    }
+  ]
+}

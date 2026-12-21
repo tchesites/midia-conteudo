@@ -1,0 +1,27 @@
+{
+  "data": "2027-01-01",
+  "formato": "carrossel",
+  "legenda": "Página de evento tem um trabalho só: tirar a dúvida e levar a pessoa à inscrição.\n\nO Serra Azul Run é um modelo demonstrativo de página única para corrida de rua. Apresenta o percurso, a agenda, os kits, a premiação, a galeria, as dúvidas e o local — e repete o convite à inscrição ao longo da rolagem.\n\nUm detalhe de que gosto: a contagem regressiva tem duas fases. Primeiro ela conta para o fim das inscrições; depois, para a largada. É HTML, CSS e JavaScript puro, com fontes locais e imagens em duotone.\n\nMarca, datas, fotos e pessoas são fictícias; a estrutura é real e serve de base para eventos de verdade. Quer uma página assim pro teu evento? Manda um oi no direct.\n\n#TcheSites #ModeloDeSite #PaginaDeEvento #CorridaDeRua #Inscricao #PequenosNegocios #RS",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '01 / 05'. Eyebrow 'Modelo demonstrativo · Página de evento', título 'Uma página que vende a inscrição antes da largada.' e o nome 'Serra Azul Run' com 'Corrida de rua'. Abaixo, uma janela de navegador com o endereço modelos.tchesites.com.br/serra-azul-run/ mostra o preview do site Serra Azul Run em um computador. Rodapé com 'Tchê, teu negócio no digital.' e '@tchesites'."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '02 / 05'. Eyebrow 'O modelo por dentro', título 'Um evento inteiro explicado numa página só.' e o texto 'O Serra Azul Run é um modelo demonstrativo de página de evento de corrida. Data, percurso, kits, premiação, agenda, galeria, dúvidas e local ficam na mesma rolagem, com chamada de inscrição do começo ao fim.'. Na base, três fichas: Tipo Página de evento; Formato Página única; Conversão Inscrição."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '03 / 05'. Eyebrow 'Pontos fortes', título 'O que faz essa página de evento funcionar.' e três cartões numerados: 01 Contagem em duas fases — Primeiro conta para o fim das inscrições; depois, para a largada. O relógio acompanha cada momento.; 02 Percurso sem mapa inventado — O traçado é apresentado como ilustração, sem fingir ser um mapa oficial do evento.; 03 Informação que evita direct — Data, kits, horários, premiação e dúvidas respondidos antes de a pessoa perguntar.."
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Arte em fundo amarelo com a logo Tchê Sites e '04 / 05'. Eyebrow 'Detalhe de autoridade', título 'Contagem regressiva que muda de fase.' e o texto 'O relógio da página não é enfeite: ele foi montado para ter duas fases, inscrições e largada, e continua fazendo sentido antes e depois de cada prazo. O restante da página é HTML, CSS e JavaScript puro, com fontes locais e imagens tratadas em duotone verde.'. Abaixo, um cartão creme 'Como funciona na prática' com as etiquetas: Contagem em 2 fases; Traçado ilustrativo; HTML + CSS + JS."
+    },
+    {
+      "arquivo": "05.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '05 / 05'. Eyebrow 'Tchê Sites · Série modelos', título 'Esse modelo pode ser o teu ponto de partida.' e o texto 'Serra Azul Run é um projeto demonstrativo: marca, dados e fotos são fictícios. A estrutura é real e pode virar a base do teu site.' Etiquetas: Marca fictícia; Dados fictícios; Estrutura real. Botão amarelo 'Manda um oi no direct'."
+    }
+  ]
+}

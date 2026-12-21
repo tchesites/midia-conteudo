@@ -201,3 +201,16 @@ test('data sem linha no calendario gera alerta', () => {
   assert.match(r.motivo, /sem linha/);
   assert.equal(r.post, null);
 });
+
+test('calendario 2027-01 agenda 23 modelos, um por dia de 01 a 23', () => {
+  const jan = lerCalendario('calendario/2027-01.json');
+  assert.deepEqual(validarCalendario(jan), []);
+  assert.equal(jan.horarioPadrao, '09:00');
+  assert.equal(jan.posts.length, 23);
+  assert.equal(new Set(jan.posts.map((p) => p.pasta)).size, 23);
+  assert.ok(jan.posts.every((p) => p.status === 'aprovado' && p.formato === 'carrossel'));
+  jan.posts.forEach((p, i) => {
+    assert.equal(p.data, `2027-01-${String(i + 1).padStart(2, '0')}`);
+    assert.equal(p.pasta, `${p.data}-${p.slug}`);
+  });
+});

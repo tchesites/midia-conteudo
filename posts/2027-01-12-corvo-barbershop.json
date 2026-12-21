@@ -1,0 +1,27 @@
+{
+  "data": "2027-01-12",
+  "formato": "carrossel",
+  "legenda": "Barbearia premium não vende só corte. Vende o tempo, o ambiente e o cuidado em volta da cadeira.\n\nO Corvo Barbershop é um modelo demonstrativo de site premium: serviços com descrição, preço e duração, fotos do ambiente, comodidades, depoimentos ilustrativos e agendamento direto no WhatsApp.\n\nUm detalhe de transparência: como é projeto demonstrativo, a nota 4,9 e as 87 avaliações aparecem no texto apenas como ilustração — o JSON-LD não declara avaliação nem endereço fictício como negócio real no Google. Estrutura real, dados fictícios.\n\nQuer um site com essa presença pra tua barbearia? Manda um oi no direct.\n\n#TcheSites #ModeloDeSite #SiteParaBarbearia #CorvoBarbershop #BarbeariaPremium #PequenosNegocios #RS",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '01 / 05'. Eyebrow 'Modelo demonstrativo · Site institucional', título 'A experiência da cadeira começa no site.' e o nome 'Corvo Barbershop' com 'Barbearia premium'. Abaixo, uma janela de navegador com o endereço modelos.tchesites.com.br/corvo-barbershop/ mostra o preview do site Corvo Barbershop em um computador. Rodapé com 'Tchê, teu negócio no digital.' e '@tchesites'."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '02 / 05'. Eyebrow 'O modelo por dentro', título 'Uma barbearia premium que vende a experiência inteira.' e o texto 'O Corvo Barbershop é um modelo demonstrativo para barbearia premium. A página apresenta serviços com preço e duração, o ambiente, depoimentos, comodidades e o endereço — sempre com o agendamento a um toque no WhatsApp.'. Na base, três fichas: Tipo Site institucional; Formato Página única; Conversão Agendamento no WhatsApp."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '03 / 05'. Eyebrow 'Pontos fortes', título 'O que faz o Corvo passar sensação de premium.' e três cartões numerados: 01 Serviços detalhados — Corte, barba e combo têm descrição, preço e tempo, então a pessoa chega sabendo o que vai encontrar.; 02 Ambiente em destaque — Fotos, comodidades e localização mostram o cuidado da casa antes da primeira visita.; 03 Confiança que não inventa — Os depoimentos fazem parte do demonstrativo e não entram no Google como avaliação real.."
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Arte em fundo amarelo com a logo Tchê Sites e '04 / 05'. Eyebrow 'Detalhe de autoridade', título 'Estrutura de barbearia premium, marca própria e dados honestos.' e o texto 'O Corvo segue uma estrutura de barbearia premium — serviços, ambiente, confiança e contato — com identidade própria em grafite, cobre e creme. Nos dados estruturados, a nota 4,9 e as 87 avaliações aparecem só como conteúdo ilustrativo: o JSON-LD não declara avaliação nem endereço fictício como negócio real.'. Abaixo, um cartão creme 'Como funciona na prática' com as etiquetas: Grafite + cobre + creme; Serviços com duração; Sem nota no JSON-LD."
+    },
+    {
+      "arquivo": "05.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '05 / 05'. Eyebrow 'Tchê Sites · Série modelos', título 'Esse modelo pode ser o teu ponto de partida.' e o texto 'Corvo Barbershop é um projeto demonstrativo: marca, dados e fotos são fictícios. A estrutura é real e pode virar a base do teu site.' Etiquetas: Marca fictícia; Dados fictícios; Estrutura real. Botão amarelo 'Manda um oi no direct'."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "data": "2027-01-10",
+  "formato": "carrossel",
+  "legenda": "Padaria de bairro não precisa de site complicado. Precisa de um site bem cuidado.\n\nA Padaria da Praça é um modelo demonstrativo de site institucional: quatro páginas (home, cardápio, sobre e contato) que contam a história da casa, organizam pães, confeitaria, salgados e café da manhã por categoria, mostram horários e endereço e deixam o pedido a um toque no WhatsApp.\n\nPor trás, Astro puro e HTML estático, com dados centralizados para manter preços, endereço e horário consistentes, e fontes locais para evitar troca de fonte na tela. É o essencial muito bem feito.\n\nMarca, produtos, preços e fotos são fictícios; a estrutura é real e pode ser adaptada pro teu negócio. Quer um site assim? Manda um oi no direct.\n\n#TcheSites #ModeloDeSite #SiteParaPadaria #PadariaDaPraca #NegocioLocal #PequenosNegocios #RS",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '01 / 05'. Eyebrow 'Modelo demonstrativo · Site institucional', título 'Cardápio, horário e pedido: o essencial do bairro.' e o nome 'Padaria da Praça' com 'Padaria de bairro'. Abaixo, uma janela de navegador com o endereço modelos.tchesites.com.br/padaria-da-praca/ mostra o preview do site Padaria da Praça em um computador. Rodapé com 'Tchê, teu negócio no digital.' e '@tchesites'."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '02 / 05'. Eyebrow 'O modelo por dentro', título 'Uma padaria de bairro com o site tão caprichado quanto o balcão.' e o texto 'A Padaria da Praça é um modelo demonstrativo de site institucional. Em quatro páginas, apresenta a história da casa, o cardápio por categoria, o endereço, os horários e o contato para pedidos — com identidade quente e leitura fácil no celular.'. Na base, três fichas: Tipo Site institucional; Formato Site com 4 páginas; Conversão Pedido no WhatsApp."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '03 / 05'. Eyebrow 'Pontos fortes', título 'O que faz o essencial funcionar tão bem.' e três cartões numerados: 01 Cardápio separado — Pães, confeitaria, salgados e café da manhã organizados por categoria, para o cliente achar rápido o que procura.; 02 História e endereço — Sobre, contato e horários em páginas próprias: o cliente sabe quando ir e o que esperar.; 03 Pedido pelo WhatsApp — O contato aparece no momento certo, sem formulário, para encomenda ou dúvida do dia a dia.."
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Arte em fundo amarelo com a logo Tchê Sites e '04 / 05'. Eyebrow 'Detalhe de autoridade', título 'Quatro páginas simples, bem cuidadas e sem excesso.' e o texto 'Padaria de bairro não precisa de um site complicado. O modelo usa Astro puro, HTML estático, dados centralizados em arquivo para manter endereço, horário e preços consistentes, e fontes locais com font-display: optional para evitar troca de fonte na tela. É a base sólida do serviço Sites: capricho no essencial.'. Abaixo, um cartão creme 'Como funciona na prática' com as etiquetas: 4 páginas estáticas; Dados centralizados; Fontes locais."
+    },
+    {
+      "arquivo": "05.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '05 / 05'. Eyebrow 'Tchê Sites · Série modelos', título 'Esse modelo pode ser o teu ponto de partida.' e o texto 'Padaria da Praça é um projeto demonstrativo: marca, dados e fotos são fictícios. A estrutura é real e pode virar a base do teu site.' Etiquetas: Marca fictícia; Dados fictícios; Estrutura real. Botão amarelo 'Manda um oi no direct'."
+    }
+  ]
+}

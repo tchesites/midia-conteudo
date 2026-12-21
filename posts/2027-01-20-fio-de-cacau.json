@@ -1,0 +1,27 @@
+{
+  "data": "2027-01-20",
+  "formato": "carrossel",
+  "legenda": "O link na bio de uma marca de moda não precisa ser uma pilha de botões iguais.\n\nO Fio de Cacau é um modelo demonstrativo de página de bio com conceito de “Edição de Bolso”: capa escura com foto e manchete, etiqueta de papel com o logo, sumário de cinco links em ordem de intenção e uma vitrine de looks com scroll-snap.\n\nO detalhe técnico: a página inteira é HTML e CSS puros, sem uma linha de JavaScript. A entrada da capa é animação em CSS, desligada em prefers-reduced-motion, e a vitrine rola com scroll-snap nativo.\n\nMarca, peças, endereço e fotos são fictícios; a estrutura é real e pode ser adaptada pra tua marca. Quer uma bio assim? Manda um oi no direct.\n\n#TcheSites #ModeloDeSite #BioDoInstagram #LinkNaBio #ModaFeminina #SiteParaMarca #PequenosNegocios",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '01 / 05'. Eyebrow 'Modelo demonstrativo · Página de bio', título 'Uma bio que parece capa de revista.' e o nome 'Fio de Cacau' com 'Moda feminina'. Abaixo, uma janela de navegador com o endereço modelos.tchesites.com.br/fio-de-cacau/ mostra o preview do site Fio de Cacau em um computador. Rodapé com 'Tchê, teu negócio no digital.' e '@tchesites'."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '02 / 05'. Eyebrow 'O modelo por dentro', título 'Uma página de bio que se abre como uma revista de bolso.' e o texto 'O Fio de Cacau é um modelo demonstrativo de página de bio para moda feminina. A página vira uma edição de bolso: capa escura com foto e manchete, sumário com cinco links (site, loja, WhatsApp, grupo VIP e Spotify) e uma vitrine que leva de volta ao site.'. Na base, três fichas: Tipo Página de bio; Formato Página única; Conversão Tráfego para o site."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '03 / 05'. Eyebrow 'Pontos fortes', título 'O que faz a bio parecer uma edição de revista.' e três cartões numerados: 01 Capa e manchete com foto — A capa escura com foto, etiqueta de papel e a manchete “Vista o seu tom.” abrem a página como uma revista.; 02 Cinco links em ordem de intenção — O CTA rosa leva ao site; abaixo vêm loja física, WhatsApp, grupo VIP e Spotify, cada um com o seu porquê.; 03 Vitrine sem JavaScript — Os quatro looks correm num trilho com scroll-snap, sem JavaScript: três colunas e meia no desktop e 60% no celular.."
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Arte em fundo amarelo com a logo Tchê Sites e '04 / 05'. Eyebrow 'Detalhe de autoridade', título 'Uma página inteira feita só de HTML e CSS.' e o texto 'O Fio de Cacau não carrega uma linha de JavaScript: a entrada da capa é uma animação em CSS, desligada em prefers-reduced-motion, e a vitrine usa scroll-snap nativo. Os cinco links se organizam como sumário de revista, separados por fios de 1 px, sem backend.'. Abaixo, um cartão creme 'Como funciona na prática' com as etiquetas: Zero JavaScript; Animação em CSS; Scroll-snap nativo."
+    },
+    {
+      "arquivo": "05.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '05 / 05'. Eyebrow 'Tchê Sites · Série modelos', título 'Esse modelo pode ser o teu ponto de partida.' e o texto 'Fio de Cacau é um projeto demonstrativo: marca, dados e fotos são fictícios. A estrutura é real e pode virar a base do teu site.' Etiquetas: Marca fictícia; Dados fictícios; Estrutura real. Botão amarelo 'Manda um oi no direct'."
+    }
+  ]
+}

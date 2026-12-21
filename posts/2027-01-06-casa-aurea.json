@@ -1,0 +1,27 @@
+{
+  "data": "2027-01-06",
+  "formato": "carrossel",
+  "legenda": "Ourivesaria não vende só uma peça bonita. Vende confiança no metal e no peso.\n\nA Casa Áurea é um modelo demonstrativo de site para ourivesaria de bancada. Cada peça tem ficha técnica com peso, teor, elo e acabamento — e o valor do metal é calculado na hora, com a cotação do dia, antes da conversa sobre mão de obra.\n\nÉ esse detalhe que faz o site ser útil de verdade: cotação XAU/BRL ao vivo, cache de 30 minutos e fallback com data de referência se a fonte falhar. O selo de ouro maciço só aparece quando a ficha da peça confirma.\n\nMarca, peças, fotos e dados são fictícios; a estrutura é real e pode ser adaptada pro teu negócio. Quer um catálogo assim? Manda um oi no direct.\n\n#TcheSites #ModeloDeSite #CatalogoDeJoias #Ourivesaria #Ouro #PequenosNegocios #RS",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '01 / 05'. Eyebrow 'Modelo demonstrativo · Catálogo de produtos', título 'Ouro não tem preço fixo. A página calcula.' e o nome 'Casa Áurea' com 'Ourivesaria de bancada'. Abaixo, uma janela de navegador com o endereço modelos.tchesites.com.br/casa-aurea/ mostra o preview do site Casa Áurea em um computador. Rodapé com 'Tchê, teu negócio no digital.' e '@tchesites'."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '02 / 05'. Eyebrow 'O modelo por dentro', título 'Uma ourivesaria que mostra o metal e a conta.' e o texto 'A Casa Áurea é um modelo demonstrativo para ourivesaria de bancada. Cada peça tem ficha técnica com peso, teor, elo e acabamento; o site calcula o valor do metal com a cotação do dia e leva o orçamento para o WhatsApp.'. Na base, três fichas: Tipo Catálogo de produtos; Formato Catálogo + calculadora; Conversão Orçamento no WhatsApp."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '03 / 05'. Eyebrow 'Pontos fortes', título 'O que faz essa joalheria vender confiança.' e três cartões numerados: 01 Ficha técnica de verdade — Peso, teor, elo e acabamento ficam visíveis antes de perguntar qualquer coisa.; 02 Preço que acompanha o ouro — O valor do metal sai de uma calculadora com a cotação do dia, em vez de uma tabela parada.; 03 Orçamento pelo WhatsApp — A mão de obra entra na conversa e a mensagem já sai pronta, com a peça escolhida.."
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Arte em fundo amarelo com a logo Tchê Sites e '04 / 05'. Eyebrow 'Detalhe de autoridade', título 'Cotação ao vivo, com cache e plano B.' e o texto 'Nada de preço fixo na página: o valor do metal vem de uma cotação XAU/BRL externa, guardada em cache por 30 minutos. Se a fonte falhar, entra um fallback com data de referência, para a calculadora não quebrar na frente do cliente. E o selo de ouro maciço só aparece quando a ficha da peça confirma a construção.'. Abaixo, um cartão creme 'Como funciona na prática' com as etiquetas: XAU/BRL ao vivo; Cache de 30 min; Fallback com data."
+    },
+    {
+      "arquivo": "05.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '05 / 05'. Eyebrow 'Tchê Sites · Série modelos', título 'Esse modelo pode ser o teu ponto de partida.' e o texto 'Casa Áurea é um projeto demonstrativo: marca, dados e fotos são fictícios. A estrutura é real e pode virar a base do teu site.' Etiquetas: Marca fictícia; Dados fictícios; Estrutura real. Botão amarelo 'Manda um oi no direct'."
+    }
+  ]
+}

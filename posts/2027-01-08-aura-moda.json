@@ -1,0 +1,27 @@
+{
+  "data": "2027-01-08",
+  "formato": "carrossel",
+  "legenda": "Moda tem uma pergunta que sempre volta no direct: “tem no meu tamanho?”.\n\nA Aura Moda é um modelo demonstrativo de catálogo com painel para boutique feminina. A cliente navega por categorias com foto de capa, vê novidades, lookbook e busca o catálogo com filtros. Escolhe o tamanho no próprio card e o link do WhatsApp já sai com a peça e o tamanho na mensagem.\n\nDo outro lado, o painel em /admin permite cadastrar, editar, trocar foto, controlar tamanhos e disponibilidade sem novo deploy. A publicação atual usa o modo demonstração local, com login de teste.\n\nMarca, produtos, fotos e dados são fictícios; a estrutura é real e pode ser adaptada pra tua boutique. Quer um catálogo assim? Manda um oi no direct.\n\n#TcheSites #ModeloDeSite #CatalogoComPainel #BoutiqueFeminina #LojaDeRoupa #PequenosNegocios #RS",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '01 / 05'. Eyebrow 'Modelo demonstrativo · Catálogo com painel', título 'A peça escolhida chega no WhatsApp com o tamanho.' e o nome 'Aura Moda' com 'Boutique feminina'. Abaixo, uma janela de navegador com o endereço modelos.tchesites.com.br/aura-moda/ mostra o preview do site Aura Moda em um computador. Rodapé com 'Tchê, teu negócio no digital.' e '@tchesites'."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '02 / 05'. Eyebrow 'O modelo por dentro', título 'Uma boutique que organiza o pedido antes do direct.' e o texto 'A Aura Moda é um modelo demonstrativo de catálogo para boutique feminina. Home editorial, categorias com foto de capa, lookbook e catálogo com busca, filtros e tamanho no card — ligados a um painel próprio de produtos.'. Na base, três fichas: Tipo Catálogo com painel; Formato Catálogo + admin; Conversão Pedido no WhatsApp."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '03 / 05'. Eyebrow 'Pontos fortes', título 'O que faz a cliente chegar pronta no direct.' e três cartões numerados: 01 Tamanho no card — A cliente escolhe o tamanho antes de pedir e o link já vai pro WhatsApp com a variação certa.; 02 Vitrine editorial — Novidades, categorias com foto de capa e lookbook deixam a boutique com cara de marca.; 03 Painel de produtos — Cadastro, preço, tamanhos, foto e disponibilidade são editados em /admin, sem novo deploy.."
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Arte em fundo amarelo com a logo Tchê Sites e '04 / 05'. Eyebrow 'Detalhe de autoridade', título 'O detalhe que evita “qual tamanho tem?” no direct.' e o texto 'No catálogo, a seleção de tamanho acontece no próprio card e atualiza o link do WhatsApp com a peça e o tamanho escolhidos. O painel em /admin controla nome, marca, categoria, preço, unidade, tamanhos, descrição, destaque e foto. A publicação atual usa o modo demonstração local, com o painel funcionando no navegador.'. Abaixo, um cartão creme 'Como funciona na prática' com as etiquetas: Tamanho no WhatsApp; Painel /admin; Modo demo local."
+    },
+    {
+      "arquivo": "05.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '05 / 05'. Eyebrow 'Tchê Sites · Série modelos', título 'Esse modelo pode ser o teu ponto de partida.' e o texto 'Aura Moda é um projeto demonstrativo: marca, dados e fotos são fictícios. A estrutura é real e pode virar a base do teu site.' Etiquetas: Marca fictícia; Dados fictícios; Estrutura real. Botão amarelo 'Manda um oi no direct'."
+    }
+  ]
+}
