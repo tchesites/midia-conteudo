@@ -287,6 +287,17 @@
       "status": "aprovado"
     },
     {
+      "data": "2026-12-21",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Uma oferta, uma pagina, um caminho",
+      "slug": "studio-vertice",
+      "pasta": "2026-12-21-studio-vertice",
+      "formato": "carrossel",
+      "status": "aprovado",
+      "observacao": "post extra do dia; serie modelos; publicar manualmente"
+    },
+    {
       "data": "2026-12-22",
       "tipo": "lista",
       "tema": "light",

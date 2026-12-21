@@ -1,0 +1,27 @@
+{
+  "data": "2026-12-21",
+  "formato": "carrossel",
+  "legenda": "Landing page boa não é a que tem mais seção. É a que leva a pessoa a uma decisão só.\n\nO Studio Vértice é um modelo demonstrativo de landing page para estúdio de pilates: uma oferta (aula experimental grátis), prova social, benefícios, planos, dúvidas e um CTA que aparece do começo ao fim.\n\nPor trás, o site é Astro puro e HTML estático, sem framework de UI. O FAQ usa o elemento nativo do navegador, as fontes ficam no próprio servidor e o botão de WhatsApp já abre com a mensagem preenchida. Simples por fora, bem resolvido por dentro.\n\nMarca, dados e fotos são fictícios; a estrutura é real e pode ser adaptada pro teu negócio. Quer uma landing page assim? Manda um oi no direct.\n\n#TcheSites #ModeloDeSite #LandingPage #Pilates #Conversao #PequenosNegocios #RS",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '01 / 05'. Eyebrow 'Modelo demonstrativo · Landing page', título 'Uma oferta, uma página, um caminho.' e o nome 'Studio Vértice' com 'Estúdio de pilates'. Abaixo, uma janela de navegador com o endereço modelos.tchesites.com.br/studio-vertice/ mostra o preview do site Studio Vértice em um computador. Rodapé com 'Tchê, teu negócio no digital.' e '@tchesites'."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '02 / 05'. Eyebrow 'O modelo por dentro', título 'Uma landing page feita para uma decisão só.' e o texto 'O Studio Vértice é um modelo demonstrativo de landing page para estúdio de pilates. Uma oferta, a aula experimental grátis, reúne prova, benefícios, planos e dúvidas numa página só — sempre levando ao mesmo CTA.'. Na base, três fichas: Tipo Landing page; Formato Página única; Conversão Agendamento no WhatsApp."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '03 / 05'. Eyebrow 'Pontos fortes', título 'O que faz o Vértice converter.' e três cartões numerados: 01 Oferta única — Aula experimental grátis na primeira dobra: o visitante entende o convite em segundos.; 02 Objeções respondidas — Benefícios, como funciona, planos e dúvidas num FAQ nativo do navegador, sem depender de JavaScript.; 03 Coral no CTA — O botão principal usa a cor de ação e tem um caminho só: WhatsApp com mensagem pronta.."
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Arte em fundo amarelo com a logo Tchê Sites e '04 / 05'. Eyebrow 'Detalhe de autoridade', título 'Conversão sem biblioteca de animação.' e o texto 'A página é Astro puro e HTML estático, sem framework de UI. O FAQ usa o elemento nativo details, o CTA abre o WhatsApp com a mensagem já preenchida e as fontes ficam no próprio servidor. Menos peso para carregar, mais foco no que importa: a próxima conversa.'. Abaixo, um cartão creme 'Como funciona na prática' com as etiquetas: HTML estático; FAQ nativo; CTA pré-preenchido."
+    },
+    {
+      "arquivo": "05.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '05 / 05'. Eyebrow 'Tchê Sites · Série modelos', título 'Esse modelo pode ser o teu ponto de partida.' e o texto 'Studio Vértice é um projeto demonstrativo: marca, dados e fotos são fictícios. A estrutura é real e pode virar a base do teu site.' Etiquetas: Marca fictícia; Dados fictícios; Estrutura real. Botão amarelo 'Manda um oi no direct'."
+    }
+  ]
+}
