@@ -89,3 +89,23 @@ npm run deploy:agendador
 Nenhum teste toca a rede: a API entra por injeção (`fetchImpl`). O `.env` local
 (com `META_ACCESS_TOKEN`, `IG_USER_ID`, `WORKER_URL`, `WORKER_API_KEY`) não é
 versionado — veja `.env.example`.
+
+## Pendências
+
+- **Token da Meta com `instagram_manage_insights` (em aberto, 22/12/2026):**
+  o token atual não tem a permissão de insights (confirmado em
+  `/me/permissions`; `GET /{ig-user-id}/insights` e `GET /{media-id}/insights`
+  retornam erro `#10`). Para revisar depois:
+  1. No app **Tchê Sites Publicação** (developers.facebook.com), adicionar
+     `instagram_manage_insights` nas permissões do caso de uso
+     (**Personalizar → Permissões → Salvar**) e gerar um token novo em
+     **API do Instagram (login unificado) → Gerar token** (ou por usuário do
+     sistema, expiração "Nunca", em business.facebook.com).
+  2. Colar em `META_ACCESS_TOKEN` no `.env`.
+  3. Conferir `GET /me/permissions` (precisa listar `instagram_manage_insights`
+     como `granted`) e testar `GET /{ig-user-id}/insights`.
+  4. Se ok: `npm run deploy:agendador` (regrava `META_TOKEN` na Cloudflare) e,
+     opcionalmente, `gh secret set IG_ACCESS_TOKEN --repo tchesites/midia-conteudo`.
+  - Também dependem de permissão/revisão da Meta: Business Discovery (outros
+    perfis Business/Criador) e busca de hashtag ("Instagram Public Content Access").
+  - O Worker segue publicando normalmente com o token atual (sem insights).
