@@ -5,10 +5,10 @@ import { lerCalendario, validarCalendario, selecionarPost } from '../scripts/cal
 
 const cal = lerCalendario('calendario/2026-12.json');
 
-test('lê 37 linhas, 31 datas e nenhuma pasta duplicada', () => {
-  assert.equal(cal.posts.length, 37);
+test('lê 46 linhas, 31 datas e nenhuma pasta duplicada', () => {
+  assert.equal(cal.posts.length, 46);
   assert.equal(new Set(cal.posts.map((p) => p.data)).size, 31);
-  assert.equal(new Set(cal.posts.map((p) => p.pasta)).size, 37);
+  assert.equal(new Set(cal.posts.map((p) => p.pasta)).size, 46);
   assert.equal(cal.horarioPadrao, '09:00');
   assert.equal(cal.fuso, 'America/Sao_Paulo');
   assert.equal(cal.posts.find((p) => p.data === '2026-12-14').horario, '17:30');
@@ -202,12 +202,12 @@ test('data sem linha no calendario gera alerta', () => {
   assert.equal(r.post, null);
 });
 
-test('calendario 2027-01 agenda 23 modelos, um por dia de 01 a 23', () => {
+test('calendario 2027-01 agenda 14 modelos, um por dia de 01 a 14', () => {
   const jan = lerCalendario('calendario/2027-01.json');
   assert.deepEqual(validarCalendario(jan), []);
   assert.equal(jan.horarioPadrao, '09:00');
-  assert.equal(jan.posts.length, 23);
-  assert.equal(new Set(jan.posts.map((p) => p.pasta)).size, 23);
+  assert.equal(jan.posts.length, 14);
+  assert.equal(new Set(jan.posts.map((p) => p.pasta)).size, 14);
   assert.ok(jan.posts.every((p) => p.status === 'aprovado' && p.formato === 'carrossel'));
   jan.posts.forEach((p, i) => {
     assert.equal(p.data, `2027-01-${String(i + 1).padStart(2, '0')}`);

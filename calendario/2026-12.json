@@ -310,8 +310,11 @@
       "pasta": "2026-12-21-story-b2c-b2b",
       "formato": "story",
       "horario": "17:30",
-      "status": "aprovado",
-      "observacao": "story; publicar pelo agendador"
+      "status": "publicado",
+      "observacao": "story; publicar pelo agendador",
+      "mediaId": "18021677195970494",
+      "publicadoEm": "2026-12-21T20:31:12.919Z",
+      "permalink": "https://www.instagram.com/stories/tchesites/4057276448611086036"
     },
     {
       "data": "2026-12-22",
@@ -324,6 +327,18 @@
       "status": "aprovado"
     },
     {
+      "data": "2026-12-22",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Uma pagina que vende a inscricao antes da largada",
+      "slug": "serra-azul-run",
+      "pasta": "2026-12-22-serra-azul-run",
+      "formato": "carrossel",
+      "horario": "18:00",
+      "status": "aprovado",
+      "observacao": "post extra do dia; serie modelos; agendado no Worker"
+    },
+    {
       "data": "2026-12-23",
       "tipo": "antes-depois",
       "tema": "light",
@@ -332,6 +347,18 @@
       "pasta": "2026-12-23-ferias-do-dono",
       "formato": "carrossel",
       "status": "aprovado"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Portfolio que mostra a mao, nao so o preco",
+      "slug": "carvao-tattoo",
+      "pasta": "2026-12-23-carvao-tattoo",
+      "formato": "carrossel",
+      "horario": "18:00",
+      "status": "aprovado",
+      "observacao": "post extra do dia; serie modelos; agendado no Worker"
     },
     {
       "data": "2026-12-24",
@@ -355,6 +382,18 @@
       "status": "aprovado"
     },
     {
+      "data": "2026-12-25",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Vitrine com ritmo de loja, nao catalogo parado",
+      "slug": "lume-modas",
+      "pasta": "2026-12-25-lume-modas",
+      "formato": "carrossel",
+      "horario": "18:00",
+      "status": "aprovado",
+      "observacao": "post extra do dia; serie modelos; agendado no Worker"
+    },
+    {
       "data": "2026-12-26",
       "tipo": "citacao",
       "tema": "light",
@@ -363,6 +402,18 @@
       "pasta": "2026-12-26-quem-some",
       "formato": "imagem",
       "status": "aprovado"
+    },
+    {
+      "data": "2026-12-26",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Uma vitrine que da agua na boca",
+      "slug": "doce-nuvem",
+      "pasta": "2026-12-26-doce-nuvem",
+      "formato": "carrossel",
+      "horario": "18:00",
+      "status": "aprovado",
+      "observacao": "post extra do dia; serie modelos; agendado no Worker"
     },
     {
       "data": "2026-12-27",
@@ -375,6 +426,18 @@
       "status": "aprovado"
     },
     {
+      "data": "2026-12-27",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Catalogo completo, sem backend",
+      "slug": "torra-bairro",
+      "pasta": "2026-12-27-torra-bairro",
+      "formato": "carrossel",
+      "horario": "18:00",
+      "status": "aprovado",
+      "observacao": "post extra do dia; serie modelos; agendado no Worker"
+    },
+    {
       "data": "2026-12-28",
       "tipo": "fecho",
       "tema": "amarelo",
@@ -383,6 +446,18 @@
       "pasta": "2026-12-28-site-ano-novo",
       "formato": "imagem",
       "status": "aprovado"
+    },
+    {
+      "data": "2026-12-28",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Ouro nao tem preco fixo. A pagina calcula",
+      "slug": "casa-aurea",
+      "pasta": "2026-12-28-casa-aurea",
+      "formato": "carrossel",
+      "horario": "18:00",
+      "status": "aprovado",
+      "observacao": "post extra do dia; serie modelos; agendado no Worker"
     },
     {
       "data": "2026-12-29",
@@ -395,6 +470,18 @@
       "status": "aprovado"
     },
     {
+      "data": "2026-12-29",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Preco e foto mudam sem deploy",
+      "slug": "terra-viva-agro",
+      "pasta": "2026-12-29-terra-viva-agro",
+      "formato": "carrossel",
+      "horario": "18:00",
+      "status": "aprovado",
+      "observacao": "post extra do dia; serie modelos; agendado no Worker"
+    },
+    {
       "data": "2026-12-30",
       "tipo": "cards",
       "tema": "light",
@@ -405,6 +492,18 @@
       "status": "aprovado"
     },
     {
+      "data": "2026-12-30",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "A peca escolhida chega no WhatsApp com o tamanho",
+      "slug": "aura-moda",
+      "pasta": "2026-12-30-aura-moda",
+      "formato": "carrossel",
+      "horario": "18:00",
+      "status": "aprovado",
+      "observacao": "post extra do dia; serie modelos; agendado no Worker"
+    },
+    {
       "data": "2026-12-31",
       "tipo": "fecho",
       "tema": "amarelo",
@@ -413,6 +512,18 @@
       "pasta": "2026-12-31-retrospectiva",
       "formato": "imagem",
       "status": "aprovado"
+    },
+    {
+      "data": "2026-12-31",
+      "tipo": "declaracao",
+      "tema": "light",
+      "tema_titulo": "Orcamento sem vai e volta",
+      "slug": "grafica-prisma",
+      "pasta": "2026-12-31-grafica-prisma",
+      "formato": "carrossel",
+      "horario": "18:00",
+      "status": "aprovado",
+      "observacao": "post extra do dia; serie modelos; agendado no Worker"
     }
   ]
 }

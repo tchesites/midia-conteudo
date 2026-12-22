@@ -1,5 +1,5 @@
 {
-  "data": "2027-01-05",
+  "data": "2026-12-27",
   "formato": "carrossel",
   "legenda": "Nem todo catálogo precisa de painel. Tem negócio que só precisa de um caminho claro até o WhatsApp.\n\nO Torra Bairro é um modelo demonstrativo de catálogo de produtos na versão Essencial: home, categoria, página do café e pedido pelo WhatsApp. São 16 itens em 4 categorias, cada um com sua própria página de detalhe.\n\nPor baixo, nada de banco de dados em produção: o catálogo é gerado no build a partir de um arquivo de dados e fica 100% estático — leve, rápido e simples de manter.\n\nMarca, produtos, preços e fotos são fictícios; a estrutura é real e pode ser adaptada pro teu catálogo. Quer um assim? Manda um oi no direct.\n\n#TcheSites #ModeloDeSite #CatalogoDeProdutos #CafesEspeciais #SiteEstatico #PequenosNegocios #RS",
   "slides": [

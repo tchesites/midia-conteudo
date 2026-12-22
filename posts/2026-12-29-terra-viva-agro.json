@@ -1,5 +1,5 @@
 {
-  "data": "2027-01-07",
+  "data": "2026-12-29",
   "formato": "carrossel",
   "legenda": "Catálogo bom é o que o cliente consegue navegar e o dono consegue atualizar sem depender de programador.\n\nA Terra Viva Agropecuária é um modelo demonstrativo de catálogo com painel. Na frente, busca sem acento, filtro por categoria, ordenação por preço ou nome e pedido pelo WhatsApp com o nome do produto na mensagem. Por dentro, um painel em /admin para login, cadastro, edição, foto e disponibilidade.\n\nO catálogo é renderizado no build e hidratado com os dados atuais do Supabase: abre rápido e continua editável. Sem Supabase configurado, entra o modo demonstração local.\n\nMarca, produtos, fotos e dados são fictícios; a estrutura é real e pode ser adaptada pro teu negócio. Quer um catálogo assim? Manda um oi no direct.\n\n#TcheSites #ModeloDeSite #CatalogoComPainel #Agropecuaria #Supabase #PequenosNegocios #RS",
   "slides": [

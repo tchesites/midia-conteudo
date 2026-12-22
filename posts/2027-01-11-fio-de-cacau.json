@@ -1,5 +1,5 @@
 {
-  "data": "2027-01-20",
+  "data": "2027-01-11",
   "formato": "carrossel",
   "legenda": "O link na bio de uma marca de moda não precisa ser uma pilha de botões iguais.\n\nO Fio de Cacau é um modelo demonstrativo de página de bio com conceito de “Edição de Bolso”: capa escura com foto e manchete, etiqueta de papel com o logo, sumário de cinco links em ordem de intenção e uma vitrine de looks com scroll-snap.\n\nO detalhe técnico: a página inteira é HTML e CSS puros, sem uma linha de JavaScript. A entrada da capa é animação em CSS, desligada em prefers-reduced-motion, e a vitrine rola com scroll-snap nativo.\n\nMarca, peças, endereço e fotos são fictícios; a estrutura é real e pode ser adaptada pra tua marca. Quer uma bio assim? Manda um oi no direct.\n\n#TcheSites #ModeloDeSite #BioDoInstagram #LinkNaBio #ModaFeminina #SiteParaMarca #PequenosNegocios",
   "slides": [
