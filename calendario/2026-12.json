@@ -581,6 +581,20 @@
       "mediaId": "18172808863421122",
       "publicadoEm": "2026-12-29T23:08:13.688Z",
       "permalink": "https://www.instagram.com/reel/DhjOE7kBqII/"
+    },
+    {
+      "data": "2026-12-29",
+      "tipo": "antes-depois",
+      "tema": "light",
+      "tema_titulo": "Essa landing page tinha menu",
+      "slug": "studio-vertice-antes-depois",
+      "pasta": "2026-12-29-studio-vertice-antes-depois",
+      "formato": "carrossel",
+      "horario": "20:30",
+      "status": "publicado",
+      "observacao": "antes e depois do Studio Vertice; publicar manualmente",
+      "mediaId": "18032748572942534",
+      "publicadoEm": "2026-12-29T23:13:50.743Z"
     }
   ]
 }
