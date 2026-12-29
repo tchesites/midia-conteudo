@@ -89,8 +89,8 @@ export async function publicarDoDia({
   if (selecao.acao === 'alertar') return { resultado: 'falhou', motivo: selecao.motivo };
 
   const post = selecao.post;
-  if (post.formato === 'story') {
-    return { resultado: 'falhou', motivo: 'story só é publicada pelo agendador (Worker); use o workflow agendar' };
+  if (post.formato === 'story' || post.formato === 'reels') {
+    return { resultado: 'falhou', motivo: `${post.formato} só é publicado pelo agendador (Worker); use o workflow agendar` };
   }
   const pasta = post.pasta;
   const chave = pasta;

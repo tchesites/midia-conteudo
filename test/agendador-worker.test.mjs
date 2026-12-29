@@ -36,6 +36,27 @@ test('criarContainer manda alt_text em CAROUSEL_ITEM e IMAGE', async () => {
   }
 });
 
+test('criarContainer REELS manda media_type, video_url e share_to_feed', async () => {
+  const s = stubFetch([{ id: 'r1' }]);
+  try {
+    const ctx = { token: 't', igUserId: 'u', graph: 'v23.0' };
+    await criarContainer(ctx, {
+      tipo: 'REELS',
+      url: 'https://x/v.mp4',
+      capaUrl: 'https://x/c.jpg',
+      legenda: 'Legenda',
+    });
+    const b = new URLSearchParams(s.chamadas[0].body);
+    assert.equal(b.get('media_type'), 'REELS');
+    assert.equal(b.get('video_url'), 'https://x/v.mp4');
+    assert.equal(b.get('cover_url'), 'https://x/c.jpg');
+    assert.equal(b.get('share_to_feed'), 'true');
+    assert.equal(b.get('caption'), 'Legenda');
+  } finally {
+    s.restaurar();
+  }
+});
+
 test('avancar em carrossel passa o alt de cada slide', async () => {
   const s = stubFetch([{ id: 'filho1' }, { id: 'filho2' }]);
   try {

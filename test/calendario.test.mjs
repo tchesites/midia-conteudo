@@ -5,13 +5,26 @@ import { lerCalendario, validarCalendario, selecionarPost } from '../scripts/cal
 
 const cal = lerCalendario('calendario/2026-12.json');
 
-test('lê 46 linhas, 31 datas e nenhuma pasta duplicada', () => {
-  assert.equal(cal.posts.length, 46);
+test('lê 47 linhas, 31 datas e nenhuma pasta duplicada', () => {
+  assert.equal(cal.posts.length, 47);
   assert.equal(new Set(cal.posts.map((p) => p.data)).size, 31);
-  assert.equal(new Set(cal.posts.map((p) => p.pasta)).size, 46);
+  assert.equal(new Set(cal.posts.map((p) => p.pasta)).size, 47);
   assert.equal(cal.horarioPadrao, '09:00');
   assert.equal(cal.fuso, 'America/Sao_Paulo');
   assert.equal(cal.posts.find((p) => p.data === '2026-12-14').horario, '17:30');
+});
+
+test('aceita reels como formato valido', () => {
+  const multi = structuredClone(cal);
+  multi.posts.push({
+    data: '2026-12-14',
+    tipo: 'declaracao',
+    slug: 'reel',
+    pasta: '2026-12-14-reel',
+    formato: 'reels',
+    status: 'aprovado',
+  });
+  assert.deepEqual(validarCalendario(multi), []);
 });
 
 test('calendario valido nao devolve erro', () => {

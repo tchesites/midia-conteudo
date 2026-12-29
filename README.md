@@ -75,6 +75,16 @@ primeira linha da data e as extras precisam de `pasta` + `agora=true`.
 - Arte faltando, slide sem alt ou legenda acima de 2200 caracteres: o envio
   falha para aquela pasta e continua as outras.
 
+### Reels (vídeo)
+
+`formato: "reels"` publica um Reel pelo Worker (`publicar.mjs` manual cobre só
+imagem e carrossel). A pasta `midia/<pasta>/` leva **um** vídeo (`01.mp4` ou
+`01.mov`, 9:16, H.264 + AAC, até 60 s) e `posts/<pasta>.json` tem
+`formato: "reels"`, legenda e um slide `{ "arquivo": "01.mp4", "alt": "..." }`.
+O bridge sobe o vídeo com `Content-Type: video/mp4` e o Worker cria o container
+`REELS` com `video_url`, legenda e `share_to_feed=true`. `preparar.mjs` só
+converte PNG em JPEG — o MP4 é copiado para `midia/<pasta>/01.mp4` à mão.
+
 ## Desenvolvimento
 
 ```bash

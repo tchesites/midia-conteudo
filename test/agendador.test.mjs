@@ -81,7 +81,7 @@ function workerFake({ trabalhos = [] } = {}) {
     }
     if (init.method === 'PUT' && u.pathname.startsWith('/midia/')) {
       const nome = decodeURIComponent(u.pathname.slice('/midia/'.length));
-      estado.uploads.push({ nome, bytes: init.body.length });
+      estado.uploads.push({ nome, bytes: init.body.length, contentType: init.headers?.['Content-Type'] });
       const chave = `m/abc/${nome}`;
       return new Response(JSON.stringify({ chave, url: `https://worker.example/${chave}` }), { status: 200 });
     }
@@ -171,6 +171,47 @@ test('enviarPendentes registra erro de post sem metadado e continua os outros', 
   assert.equal(r.erros.length, 1);
   assert.match(r.erros[0].motivo, /ENOENT/);
   assert.equal(estado.posts.length, 1);
+});
+
+test('enviarPendentes envia reels como vídeo mp4 (tipo reels e Content-Type video/mp4)', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'midia-reels-'));
+  fs.mkdirSync(path.join(dir, 'calendario'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'posts'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'midia', '2027-01-05-reel'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'calendario', '2027-01.json'), JSON.stringify({
+    mes: '2027-01',
+    fuso: 'America/Sao_Paulo',
+    horario_padrao: '09:00',
+    posts: [
+      { data: '2027-01-05', slug: 'reel', pasta: '2027-01-05-reel', formato: 'reels', status: 'aprovado', horario: '20:00' },
+    ],
+  }));
+  fs.writeFileSync(path.join(dir, 'posts', '2027-01-05-reel.json'), JSON.stringify({
+    data: '2027-01-05',
+    formato: 'reels',
+    legenda: 'Legenda do reel',
+    slides: [{ arquivo: '01.mp4', alt: 'Vídeo do apresentador' }],
+  }));
+  fs.writeFileSync(path.join(dir, 'midia', '2027-01-05-reel', '01.mp4'), Buffer.from('mp4'));
+
+  const { estado, fetchImpl } = workerFake();
+  const r = await enviarPendentes({
+    repoDir: dir,
+    workerUrl: 'https://worker.example',
+    workerKey: 'chave',
+    fetchImpl,
+    agora: new Date('2027-01-05T12:00:00Z'),
+  });
+
+  assert.equal(r.enviados.length, 1);
+  assert.equal(r.erros.length, 0);
+  assert.equal(estado.uploads.length, 1);
+  assert.equal(estado.uploads[0].contentType, 'video/mp4');
+  const t = estado.posts[0];
+  assert.equal(t.tipo, 'reels');
+  assert.equal(t.quando, '2027-01-05T20:00:00-03:00');
+  assert.equal(t.legenda, 'Legenda do reel');
+  assert.deepEqual(t.midias.map((m) => m.chave), ['m/abc/2027-01-05-reel-01.mp4']);
 });
 
 test('sincronizar atualiza calendário e estado com publicados e falhas do Worker', async () => {

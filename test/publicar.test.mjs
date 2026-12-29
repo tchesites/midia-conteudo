@@ -89,6 +89,20 @@ test('imagem unica: cria 1 container, publica e grava mediaId', async () => {
   assert.equal(calendario.posts[0].mediaId, 'media-1');
 });
 
+test('story e reels só saem pelo agendador (Worker)', async () => {
+  for (const formato of ['story', 'reels']) {
+    const repoDir = repoFake({
+      formato,
+      slides: [{ arquivo: formato === 'reels' ? '01.mp4' : '01.jpg', alt: 'Um' }],
+    });
+    const f = fakeFetch();
+    const r = await publicarDoDia({ ...base, repoDir, data: '2026-12-01', agora: AGORA, fetchImpl: f });
+    assert.equal(r.resultado, 'falhou');
+    assert.match(r.motivo, /agendador/);
+    assert.equal(f.chamadas.length, 0);
+  }
+});
+
 test('post do dia sem aprovacao falha sem chamar a API', async () => {
   const repoDir = repoFake({ status: 'planejado' });
   const f = fakeFetch();

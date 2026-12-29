@@ -104,7 +104,10 @@ export async function enviarPendentes({
         const metaPath = path.join(repoDir, 'posts', `${post.pasta}.json`);
         const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
         const slides = meta.slides ?? [];
-        const tipo = post.formato === 'carrossel' ? 'carrossel' : post.formato === 'story' ? 'story' : 'imagem';
+        const tipo = post.formato === 'carrossel' ? 'carrossel'
+          : post.formato === 'story' ? 'story'
+          : post.formato === 'reels' ? 'reels'
+          : 'imagem';
         const legenda = meta.legenda ?? '';
         // Story não tem legenda no feed; carrossel e imagem precisam de uma.
         if (tipo !== 'story') {
@@ -118,6 +121,9 @@ export async function enviarPendentes({
         }
         if (tipo !== 'carrossel' && slides.length !== 1) {
           throw new Error(`${tipo} aceita exatamente 1 slide (tem ${slides.length})`);
+        }
+        if (tipo === 'reels' && !/\.(mp4|mov)$/i.test(slides[0]?.arquivo ?? '')) {
+          throw new Error('reels precisa de um vídeo .mp4 ou .mov');
         }
         for (const s of slides) {
           if (!s.arquivo || !s.alt || !s.alt.trim()) {
@@ -137,9 +143,14 @@ export async function enviarPendentes({
         for (const s of slides) {
           const arquivo = path.join(repoDir, 'midia', post.pasta, s.arquivo);
           const corpo = fs.readFileSync(arquivo);
+          const contentType = /\.mov$/i.test(s.arquivo)
+            ? 'video/quicktime'
+            : /\.mp4$/i.test(s.arquivo)
+              ? 'video/mp4'
+              : 'image/jpeg';
           const enviado = await pedirJson(fetchImpl, `${base}/midia/${encodeURIComponent(`${post.pasta}-${s.arquivo}`)}`, {
             method: 'PUT',
-            headers: cabecalhos(workerKey, { 'Content-Type': 'image/jpeg' }),
+            headers: cabecalhos(workerKey, { 'Content-Type': contentType }),
             body: corpo,
           });
           midias.push({ chave: enviado.chave, url: enviado.url, alt: s.alt });
