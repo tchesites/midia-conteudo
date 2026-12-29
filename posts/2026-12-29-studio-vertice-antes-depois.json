@@ -1,0 +1,47 @@
+{
+  "data": "2026-12-29",
+  "formato": "carrossel",
+  "legenda": "Essa landing page tinha menu. A gente tirou.\n\nO Studio Vértice já era uma landing page no discurso: uma oferta só, a aula experimental grátis. Mas a estrutura ainda se comportava como site — quatro links no cabeçalho, sete botões com quatro rótulos diferentes, três “Quero este plano” competindo com a oferta e nenhuma foto na página.\n\nSeis decisões:\n\n1. Menu fora. Cada link que não leva à oferta é uma porta para fora.\n2. Um botão só: “Agendar aula grátis” do começo ao fim.\n3. O preço vira informação — os planos perdem botão próprio e viram contexto.\n4. Rodapé sem saída — saem Instagram e e-mail; ficam endereço, horário e WhatsApp.\n5. A página ganhou imagem — três fotos: a pessoa no hero, o estúdio e a aula acontecendo. Contexto e confiança antes do clique, não enfeite.\n6. A oferta entrou na primeira frase: “e a primeira aula é grátis, sem compromisso”.\n\nO que isso muda: menos porta, mais caminho. A página passa a pedir uma coisa só, e todos os botões apontam para o mesmo lugar.\n\nSem A/B até aqui: a leitura é de estrutura e copy. Marca, dados e fotos são fictícios; a estrutura é real e pode ser adaptada pro teu negócio.\n\nQuer um antes/depois assim? Manda um oi no direct.\n\n#TcheSites #LandingPage #Conversao #SiteQueVende #PequenosNegocios #Pilates #ModeloDeSite",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '01 / 10'. Eyebrow 'Antes e depois · Studio Vértice', título 'Essa landing page tinha menu.' com 'tinha menu' destacado em amarelo. Abaixo, uma janela de navegador com o endereço modelos.tchesites.com.br/studio-vertice/ mostra o site antigo: menu com Benefícios, Como funciona, Planos e Dúvidas, botão Aula grátis e hero sem imagem. Rodapé com 'Tchê, teu negócio no digital.' e @tchesites."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Arte em fundo verde escuro com a logo branca Tchê Sites e '02 / 10'. Eyebrow 'O ponto de partida', título 'A página era boa. Mas se comportava como site.' e o texto que explica que a oferta era uma só, mas a estrutura ainda tinha menu, portas de saída e nenhuma imagem. Na base, três cards: Menu, 4 links no cabeçalho; Ação, 7 botões e 4 rótulos; Imagem, 0 foto na página."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Arte em fundo creme e '03 / 10'. Eyebrow 'Decisão 01', título 'Tirar o menu.' O bloco ANTES mostra o cabeçalho com Benefícios, Como funciona, Planos, Dúvidas e o botão Aula grátis; o bloco DEPOIS mostra só a marca e o botão Agendar aula grátis. Faixa amarela: 'Cada link que não leva à oferta é uma porta para fora. Sem menu, a atenção fica no que a página pede.'"
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Arte em fundo creme e '04 / 10'. Eyebrow 'Decisão 02', título 'Um botão só, do começo ao fim.' O bloco ANTES lista 7 pontos de ação e 4 rótulos: Aula grátis, Agendar minha aula grátis (x2), Ver planos e Quero este plano (x3). O bloco DEPOIS mostra Agendar aula grátis (x4). Faixa amarela: 'Menos escolha, menos fricção.'"
+    },
+    {
+      "arquivo": "05.jpg",
+      "alt": "Arte em fundo amarelo e '05 / 10'. Eyebrow 'Decisão 03', título 'O preço vira informação, não uma segunda oferta.' ANTES: três cartões de plano com botão 'Quero este plano'. DEPOIS: cartões só com nome, preço e descrição e um único 'Agendar aula grátis' no fim da seção. Bloco escuro: 'A oferta é a aula grátis. O plano vira contexto.'"
+    },
+    {
+      "arquivo": "06.jpg",
+      "alt": "Arte em fundo creme e '06 / 10'. Eyebrow 'Decisão 04', título 'Rodapé sem saída.' ANTES: WhatsApp, Instagram e E-mail. DEPOIS: Endereço, Horário e WhatsApp. Faixa amarela: 'O rodapé deixa de ser um menu. Ficou o essencial: onde, quando e como falar.' Nota: a faixa 'Quero um site assim' continua no rodapé."
+    },
+    {
+      "arquivo": "07.jpg",
+      "alt": "Arte em fundo creme e '07 / 10'. Eyebrow 'Decisão 05 · 0 → 3 fotos', título 'A página ganhou imagem.' Três fotos do estúdio: Hero (a pessoa e o movimento), Estúdio (o lugar da aula) e CTA final (a aula acontecendo). Faixa amarela: 'Foto mostra o lugar e as pessoas antes do clique: contexto e confiança, não enfeite.'"
+    },
+    {
+      "arquivo": "08.jpg",
+      "alt": "Arte em fundo creme e '08 / 10'. Eyebrow 'Decisão 06', título 'A oferta entrou na primeira frase.' ANTES: 'Aulas pequenas e horários que cabem na tua rotina — sem dor e sem cobrança.' DEPOIS: 'Aulas pequenas, horários que cabem na tua rotina — e a primeira aula é grátis, sem compromisso.' Faixa amarela: 'Quem escaneia em três segundos entende o convite sem caçar a informação.'"
+    },
+    {
+      "arquivo": "09.jpg",
+      "alt": "Arte em fundo creme e '09 / 10'. Eyebrow 'O depois', título 'Uma página, uma decisão.' Janela de navegador com o site novo do Studio Vértice: sem menu, foto no hero e botão Agendar aula grátis. Abaixo, três números: 4 → 0 links no menu; 7 → 4 botões com 1 rótulo só; 0 → 3 fotos na página."
+    },
+    {
+      "arquivo": "10.jpg",
+      "alt": "Arte em fundo verde escuro e '10 / 10'. Título 'Uma oferta. Uma história. Um botão.' Texto: foi assim que o Studio Vértice virou landing page de verdade; o que não mudou foi a oferta e a faixa 'Quero um site assim'. Selos: Menu 4 → 0, Botões 7 → 4, Rótulos 4 → 1, Fotos 0 → 3. Botão amarelo: 'Quer um antes/depois assim? → manda um oi no direct'. Nota: sem A/B, a leitura é de estrutura e copy."
+    }
+  ]
+}
