@@ -1,0 +1,47 @@
+{
+  "data": "2026-12-30",
+  "formato": "carrossel",
+  "legenda": "A página pedia orçamento. E oferecia um menu.\n\nA Nexo Tech já tinha a oferta certa: conserto de celular com preço claro, 90 dias de garantia e tele-busca grátis. Mas a página era um site institucional — menu com quatro seções, onze botões com dez rótulos diferentes, uma loja que abria uma segunda oferta e um rodapé com dez links.\n\nSeis decisões:\n\n1. Menu fora. Os quatro atalhos de seção saíram; o cabeçalho ficou com a marca, o selo de demo e o botão “Pedir orçamento”.\n2. Um botão só: “Pedir orçamento” no cabeçalho, no hero, na ficha, nos serviços e na dúvida — onze pontos de ação com dez rótulos viraram cinco com um só.\n3. A loja deixou de ser segunda oferta. “Ver disponibilidade” e “Acompanhar no Instagram” saíram; a seção de compra, venda e troca ficou só com o texto e a lista.\n4. Rodapé sem menu. Saíram a lista de serviços, o Instagram, o WhatsApp e o “Abrir no Google Maps”; ficaram telefone, e-mail, endereço e o aviso de demo.\n5. A prova social não é link. O “Ver feedbacks no Instagram” saiu; a frase “Conserto certo, na primeira.” ficou.\n6. Onde estamos virou informação. “Abrir no Maps” e “Combinar atendimento” saíram; endereço, telefone e mapa embutido continuam.\n\nO que isso muda: uma ficha, uma oferta, um botão. O site deixa de ser um menu de seções e passa a pedir o orçamento.\n\nSem A/B até aqui: a leitura é de estrutura e copy. Marca, dados e valores são fictícios; a estrutura é real e pode ser adaptada pro teu negócio.\n\nQuer um antes/depois assim? Manda um oi no direct.\n\n#TcheSites #LandingPage #Conversao #AssistenciaTecnica #ConsertoDeCelular #SiteQueVende #ModeloDeSite",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '01 / 10'. Eyebrow 'Antes e depois · Nexo Tech', título 'Pedia orçamento. E oferecia um menu.' com 'oferecia um menu.' destacado em amarelo. Abaixo, janela de navegador com o endereço modelos.tchesites.com.br/nexo-tech/ · antes mostra o site antigo: menu com Serviços, Como funciona, Garantia e Onde estamos, botão Orçamento, hero com dois botões (Pedir orçamento e Chamar no WhatsApp) e a ficha de orçamento à direita. Rodapé com 'Tchê, teu negócio no digital.' e @tchesites."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Arte em fundo verde escuro e '02 / 10'. Eyebrow 'O ponto de partida', título 'A página pedia orçamento. E oferecia um menu.' e texto sobre a oferta (conserto com preço claro e no mesmo dia) e a estrutura de site institucional. Na base, três cards: Menu, 4 links no cabeçalho; Ação, 11 botões, 10 rótulos; Rodapé, 10 links + 2 ícones."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Arte em fundo creme e '03 / 10'. Eyebrow 'Decisão 01', título 'Menu fora.' O bloco ANTES mostra a barra com NX NEXO TECH, Serviços, Como funciona, Garantia, Onde estamos e o botão Orçamento; o bloco DEPOIS mostra NX NEXO TECH e o botão Pedir orçamento. Faixa amarela: 'Quatro atalhos de seção eram quatro saídas. O cabeçalho ficou com a marca, o selo de demo e o convite do orçamento.'"
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Arte em fundo creme e '04 / 10'. Eyebrow 'Decisão 02', título 'Um botão só.' O bloco ANTES lista 11 pontos de ação e 10 rótulos (Orçamento, Pedir orçamento x2, Pedir orçamento no WhatsApp, Chamar no WhatsApp, Ver disponibilidade, Acompanhar no Instagram, Abrir no Maps, Combinar atendimento, Falar com a Nexo Tech, Ver feedbacks no Instagram); o bloco DEPOIS mostra Pedir orçamento x5. Faixa amarela: 'Um rótulo só, do cabeçalho à dúvida: “Pedir orçamento”. Todos levam à mesma ficha, que monta a mensagem do WhatsApp.'"
+    },
+    {
+      "arquivo": "05.jpg",
+      "alt": "Arte em fundo creme e '05 / 10'. Eyebrow 'Decisão 03', título 'A loja deixou de ser segunda oferta.' ANTES: dois botões, Ver disponibilidade e Acompanhar no Instagram. DEPOIS: texto e lista de três itens (compra e troca, aparelhos para venda, acessórios), sem botão. Faixa amarela: 'Loja é o que a Nexo também faz. Não é um segundo caminho.'"
+    },
+    {
+      "arquivo": "06.jpg",
+      "alt": "Arte em fundo creme e '06 / 10'. Eyebrow 'Decisão 04', título 'Rodapé sem menu.' ANTES: 10 links + 2 ícones sociais (Troca de tela, Troca de bateria, Troca de conector, Outros serviços, Como funciona, Instagram, WhatsApp, Abrir no Google Maps). DEPOIS: só contato — telefone, e-mail, endereço e crédito de projeto demonstrativo. Faixa amarela: 'O rodapé deixou de repetir o menu de serviços e o atalho do mapa. Sobrou contato.'"
+    },
+    {
+      "arquivo": "07.jpg",
+      "alt": "Arte em fundo creme e '07 / 10'. Eyebrow 'Decisão 05', título 'A prova social não é link.' ANTES: a frase 'Conserto certo, na primeira.' com o link 'Ver feedbacks no Instagram'. DEPOIS: só a frase, sem botão e sem link. Faixa amarela: 'A promessa é prova; o clique que importa é o do orçamento.'"
+    },
+    {
+      "arquivo": "08.jpg",
+      "alt": "Arte em fundo creme e '08 / 10'. Eyebrow 'Decisão 06', título 'Onde estamos virou informação.' ANTES: dois botões, Abrir no Maps e Combinar atendimento. DEPOIS: endereço, atendimento com horário combinado, telefone e mapa embutido, sem botão. Faixa amarela: 'Localização fica como informação; o botão é um só.'"
+    },
+    {
+      "arquivo": "09.jpg",
+      "alt": "Arte em fundo creme e '09 / 10'. Eyebrow 'O depois', título 'Uma ficha, uma oferta, um botão.' Janela de navegador com o site novo da Nexo Tech: cabeçalho com a marca, o selo DEMO e o botão Pedir orçamento; hero com um botão só e a ficha de orçamento à direita. Abaixo, três números: 4 → 0 links no menu; 11 → 5 botões, com 1 rótulo só; 10 → 2 links no rodapé."
+    },
+    {
+      "arquivo": "10.jpg",
+      "alt": "Arte em fundo verde escuro e '10 / 10'. Título 'O site virou página de orçamento.' Texto: a Nexo Tech passou de site institucional a landing page do orçamento; o que não mudou foi a oferta (conserto com preço claro, 90 dias de garantia e tele-busca grátis) e a faixa 'Quero um site assim' do Tchê Sites. Selos: Menu 4 → 0, Botões 11 → 5, Rótulos 10 → 1, Loja 2 → 0 botões, Rodapé 10 → 2 links. Botão amarelo: 'Quer um antes/depois assim? → manda um oi no direct'. Nota: sem A/B; a leitura é de estrutura e copy."
+    }
+  ]
+}
