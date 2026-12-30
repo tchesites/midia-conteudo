@@ -605,8 +605,10 @@
       "pasta": "2026-12-30-margem-clara-antes-depois",
       "formato": "carrossel",
       "horario": "20:30",
-      "status": "aprovado",
-      "observacao": "antes e depois da Margem Clara; publicar manualmente"
+      "status": "publicado",
+      "observacao": "antes e depois da Margem Clara; publicar manualmente",
+      "mediaId": "18056343626818404",
+      "publicadoEm": "2026-12-30T13:51:01.028Z"
     }
   ]
 }
