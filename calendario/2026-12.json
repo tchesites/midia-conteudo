@@ -595,6 +595,18 @@
       "observacao": "antes e depois do Studio Vertice; publicar manualmente",
       "mediaId": "18032748572942534",
       "publicadoEm": "2026-12-29T23:13:50.743Z"
+    },
+    {
+      "data": "2026-12-30",
+      "tipo": "antes-depois",
+      "tema": "light",
+      "tema_titulo": "A oferta tinha o botão errado",
+      "slug": "margem-clara-antes-depois",
+      "pasta": "2026-12-30-margem-clara-antes-depois",
+      "formato": "carrossel",
+      "horario": "20:30",
+      "status": "aprovado",
+      "observacao": "antes e depois da Margem Clara; publicar manualmente"
     }
   ]
 }
