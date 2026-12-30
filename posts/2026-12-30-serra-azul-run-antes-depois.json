@@ -1,0 +1,43 @@
+{
+  "data": "2026-12-30",
+  "formato": "carrossel",
+  "legenda": "A página do evento virou página de inscrição.\n\nA Serra Azul Run já tinha a oferta certa: 5,2 km de cross country em 14 de março de 2027, com kits a partir de R$ 66. Mas a página era um site de evento — menu com cinco seções, seis botões de inscrição com quatro rótulos, links de comunidade e o mapa como botão.\n\nCinco decisões:\n\n1. Menu fora. Os cinco atalhos de seção e o hambúrguer saíram; a barra ficou com a marca, o prazo “Inscrições até 28/02” e o botão “Inscrever-se”.\n2. Um botão só: “Inscrever-se” na barra do topo, no hero, nos dois kits, no CTA final e na barra do celular — seis pontos de inscrição com quatro rótulos viraram seis com um só.\n3. A comunidade saiu da página. “Entrar no grupo”, “Grupo no WhatsApp”, “Canal de avisos” e “Atleta confirmado” saíram; o grupo entra na conversa de quem se inscreve.\n4. Rodapé sem menu. A coluna “Corra com a gente” saiu; ficou “Fale com a organização” (telefone, e-mail e o nome da organizadora).\n5. O mapa e o percurso viraram informação. “Ver o percurso” e “Abrir no mapa” saíram; o endereço e o traçado continuam no texto.\n\nO que isso muda: uma prova, uma inscrição, um botão. A página deixa de ser um site de evento e passa a pedir a inscrição.\n\nSem A/B até aqui: a leitura é de estrutura e copy. Marca, dados e valores são fictícios; a estrutura é real e pode ser adaptada pro teu negócio.\n\nQuer um antes/depois assim? Manda um oi no direct.\n\n#TcheSites #LandingPage #Conversao #CorridaDeRua #CrossCountry #SiteQueVende #ModeloDeSite",
+  "slides": [
+    {
+      "arquivo": "01.jpg",
+      "alt": "Arte em fundo creme com a logo Tchê Sites e '01 / 09'. Eyebrow 'Antes e depois · Serra Azul Run', título 'A página do evento virou página de inscrição.' com 'página de inscrição.' destacado em amarelo. Abaixo, janela de navegador com o endereço modelos.tchesites.com.br/serra-azul-run/ · antes mostra a página antiga: menu com A prova, Percurso, Kit, Premiação e Dúvidas, prazo, botão Inscrever-se e hero com o botão Garantir minha vaga."
+    },
+    {
+      "arquivo": "02.jpg",
+      "alt": "Arte em fundo verde escuro e '02 / 09'. Eyebrow 'O ponto de partida', título 'O site do evento tinha menu de site.' e texto sobre a oferta (5,2 km em 14/03/2027, kits a partir de R$ 66) e a estrutura de site de evento. Na base, três cards: Menu, 5 links + hambúrguer; Inscrição, 6 botões, 4 rótulos; Rodapé, 6 links e 1 nome."
+    },
+    {
+      "arquivo": "03.jpg",
+      "alt": "Arte em fundo creme e '03 / 09'. Eyebrow 'Decisão 01', título 'Menu fora.' O bloco ANTES mostra a barra com SERRA AZUL, A prova, Percurso, Kit, Premiação, Dúvidas e o botão Inscrever-se; o bloco DEPOIS mostra SERRA AZUL, Inscrições até 28/02 e o botão Inscrever-se. Faixa amarela: 'Cinco atalhos de seção e um hambúrguer viravam seis saídas. A barra ficou com a marca, o prazo e o botão de inscrição.'"
+    },
+    {
+      "arquivo": "04.jpg",
+      "alt": "Arte em fundo creme e '04 / 09'. Eyebrow 'Decisão 02', título 'Um botão só.' O bloco ANTES lista 6 pontos de inscrição e 4 rótulos: Inscrever-se (x2), Garantir minha vaga (x2), Quero o básico e Quero o completo; o bloco DEPOIS mostra Inscrever-se (x6). Faixa amarela: 'Um rótulo só, da barra do topo ao CTA final: “Inscrever-se”. Todos vão para o mesmo link de inscrição.'"
+    },
+    {
+      "arquivo": "05.jpg",
+      "alt": "Arte em fundo creme e '05 / 09'. Eyebrow 'Decisão 03', título 'A comunidade saiu da página.' ANTES: quatro links de comunidade — Entrar no grupo, Grupo no WhatsApp, Canal de avisos e Atleta confirmado. DEPOIS: só a inscrição; o aviso de prazo continua como texto. Faixa amarela: 'Grupo e canal são o depois da inscrição. Na página, a única ação é se inscrever.'"
+    },
+    {
+      "arquivo": "06.jpg",
+      "alt": "Arte em fundo creme e '06 / 09'. Eyebrow 'Decisão 04', título 'Rodapé sem menu.' ANTES: 6 links e 1 nome (Instagram, Grupo no WhatsApp, Canal de avisos, Atleta confirmado, Telefone, E-mail). DEPOIS: Fale com a organização — telefone, e-mail, nome da organizadora e crédito de projeto demonstrativo. Faixa amarela: 'O rodapé deixou de repetir comunidade e menu. Sobrou com quem falar.'"
+    },
+    {
+      "arquivo": "07.jpg",
+      "alt": "Arte em fundo creme e '07 / 09'. Eyebrow 'Decisão 05', título 'O mapa e o percurso viraram informação.' ANTES: dois botões, Ver o percurso e Abrir no mapa. DEPOIS: o endereço da largada no hero e na seção de localização, e o traçado no desenho e na legenda — sem botão. Faixa amarela: 'Percurso e mapa são informação que ajuda a decidir. O clique que importa é o da inscrição.'"
+    },
+    {
+      "arquivo": "08.jpg",
+      "alt": "Arte em fundo creme e '08 / 09'. Eyebrow 'O depois', título 'Uma prova, uma inscrição, um botão.' Janela de navegador com a página nova da Serra Azul Run: barra com a marca, o selo DEMO, o prazo e o botão Inscrever-se; hero com o mesmo botão único. Abaixo, três números: 5 → 0 links no menu; 4 → 1 rótulo de inscrição; 6 → 2 links no rodapé."
+    },
+    {
+      "arquivo": "09.jpg",
+      "alt": "Arte em fundo verde escuro e '09 / 09'. Título 'A página do evento virou página de inscrição.' Texto: a Serra Azul Run passou de site de evento a landing page de inscrição; o que não mudou foi a oferta (5,2 km em 14 de março de 2027, kits a partir de R$ 66) e a faixa 'Quero um site assim' do Tchê Sites. Selos: Menu 5 → 0, Inscrição 6 pontos e 1 rótulo, Comunidade 4 → 0 links, Rodapé 6 → 2 links, Mapa e percurso 2 → 0 botões. Botão amarelo: 'Quer um antes/depois assim? → manda um oi no direct'. Nota: sem A/B; a leitura é de estrutura e copy."
+    }
+  ]
+}
